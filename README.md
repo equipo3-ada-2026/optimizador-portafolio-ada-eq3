@@ -24,6 +24,8 @@ data_cache/       Dataset offline reproducible (sin necesidad de internet)
 docs/             Informe, PPT, diagramas UML (PlantUML), guion de video
 ```
 
+![Diagrama de componentes](docs/img/componentes.png)
+
 ### Módulos del sistema
 | Módulo | Tema ADA | Contenido |
 |--------|----------|-----------|
@@ -42,7 +44,15 @@ docs/             Informe, PPT, diagramas UML (PlantUML), guion de video
 
 ## 🚀 Ejecución local
 
-### Requisitos
+### Inicio rápido con Docker (un comando)
+```bash
+docker compose up --build
+# Frontend: http://localhost:8080  ·  API: http://localhost:8000/docs
+```
+O sin Docker, un solo comando: `powershell -File run.ps1` (Windows) · `bash run.sh` (Linux/Mac).
+Guía completa de despliegue en la nube: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+
+### Requisitos (modo manual)
 - Python 3.10+ · Node.js 18+
 
 ### Backend (FastAPI)

@@ -1,0 +1,25 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Ernesto Investing AI — Orquestación local (backend + frontend)
+#  Levanta todo con:  docker compose up --build
+#  Frontend en http://localhost:8080  ·  API en http://localhost:8000
+# ═══════════════════════════════════════════════════════════════════════
+services:
+  backend:
+    build: .
+    container_name: ernesto-backend
+    environment:
+      - USE_LIVE_DATA=false        # true para descargar de Yahoo Finance
+      - CORS_ORIGINS=http://localhost:8080
+      # Descomenta y define en un archivo .env para habilitarlos:
+      # - GEMINI_API_KEY=${GEMINI_API_KEY}
+      # - MONGODB_URI=${MONGODB_URI}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: ernesto-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
