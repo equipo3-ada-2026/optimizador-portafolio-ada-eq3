@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Plot from '../components/Plot'
 import { Card, ErrorBox } from '../components/ui'
+import PanelParametros from '../components/PanelParametros'
 import { useParams } from '../context/ParamsContext'
 import { API_BASE } from '../api/client'
 
@@ -99,6 +100,8 @@ export default function PasoAPaso() {
           : <button className="btn btn-azul" onClick={detener}>⏹️ Detener</button>}
         {running && <span className="row hint"><span className="loader" style={{ borderTopColor: 'var(--azul)' }} /> ejecutando…</span>}
       </div>
+
+      {(algo === 'nsga2' || algo === 'dp') && <PanelParametros algo={algo} />}
 
       <div className="exec-grid">
         <Card title="Código" subtitle="La línea resaltada es el paso en ejecución.">

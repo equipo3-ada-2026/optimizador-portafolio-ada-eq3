@@ -5,6 +5,7 @@ import Plot from '../components/Plot'
 import { Card, Metric, Spinner, ErrorBox, HelpBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 import TarjetaTeoria from '../components/TarjetaTeoria'
+import PanelParametros from '../components/PanelParametros'
 import { g } from '../data/glosario'
 import { optimizeNSGA2, downloadFile } from '../api/client'
 import type { NSGA2Response, PortafolioGA } from '../api/types'
@@ -85,6 +86,8 @@ export default function Modulo2() {
       </HelpBox>
 
       {error && <ErrorBox mensaje={error} />}
+
+      <PanelParametros algo="nsga2" />
 
       <div className="row" style={{ marginBottom: 20 }}>
         <button className="btn btn-primario" onClick={ejecutar} disabled={!!cargando}>

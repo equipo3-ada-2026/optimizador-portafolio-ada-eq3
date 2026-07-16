@@ -33,9 +33,10 @@ export default function Home() {
           <span className="badge">👋 Bienvenido</span>
           <h2 style={{ marginTop: 8 }}>Optimiza un portafolio con algoritmos del curso</h2>
           <p>
-            Ajusta los parámetros en la barra lateral y sigue el flujo recomendado. Cada módulo implementa un
-            algoritmo de ADA y lo muestra de forma interactiva; en <Link to="/pasoapaso" style={{ color: '#e0b64a' }}>Ejecución paso a paso</Link> puedes
-            ver cómo corre el código en vivo, y en <Link to="/fundamentos" style={{ color: '#e0b64a' }}>Fundamentos</Link> las definiciones teóricas.
+            Configura los <b>datos del portafolio</b> en el panel superior de cada módulo y los <b>parámetros</b> de
+            cada algoritmo en su propia vista. Cada módulo implementa un algoritmo de ADA de forma interactiva; en
+            <Link to="/pasoapaso" style={{ color: '#e0b64a' }}> Ejecución paso a paso</Link> ves cómo corre el código
+            en vivo, y en <Link to="/fundamentos" style={{ color: '#e0b64a' }}>Fundamentos</Link> las definiciones detalladas.
           </p>
           <Stepper pasos={['Cargar datos (M1)', 'Optimizar (M1–M3)', 'Comparar (M4)', 'Interpretar (Asesor IA)']} />
         </div>

@@ -5,6 +5,7 @@ import Plot from '../components/Plot'
 import { Card, Spinner, ErrorBox, HelpBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 import TarjetaTeoria from '../components/TarjetaTeoria'
+import PanelParametros from '../components/PanelParametros'
 import { optimizeDP, downloadFile } from '../api/client'
 import type { DPResponse } from '../api/types'
 
@@ -70,6 +71,8 @@ export default function Modulo3() {
       </HelpBox>
 
       {error && <ErrorBox mensaje={error} />}
+
+      <PanelParametros algo="dp" />
 
       <div className="row" style={{ marginBottom: 20 }}>
         <button className="btn btn-primario" onClick={ejecutar} disabled={!!cargando}>
