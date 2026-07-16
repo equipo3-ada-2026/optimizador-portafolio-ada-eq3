@@ -33,13 +33,52 @@ BLANCO = RGBColor(0xFF, 0xFF, 0xFF)
 NEGRO = RGBColor(0x1A, 0x1F, 0x2B)
 
 DOCENTE = "Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA — The George Washington University"
+# (nombre, código, rol/foco, [lecciones aprendidas])
 INTEGRANTES = [
-    ("Arboleda Sánchez, Ericka Sofía", "24200047"), ("Bernilla Sánchez, Juan Diego", "24200049"),
-    ("Cerna Sifuentes, Augusto Nicolás", "24200053"), ("López Padilla, Enzo Fabrizio", "24200165"),
-    ("Rodríguez Pérez, Santiago de Jesús", "24200064"), ("Anselmo Albornoz, Félix Moroni", "24200183"),
-    ("Goitia Peves, Angelo Diego", "24200184"), ("Grijalva De La Cruz, Rony Smith", "24200058"),
-    ("Huamanchahua Huayanay, Óscar", "24200161"), ("Luera Collazos, Jeremy Alessandro", "24200185"),
-    ("Vargas Chota, Piero Carlinho", "24200085"),
+    ("Arboleda Sánchez, Ericka Sofía", "24200047", "Markowitz y teoría de portafolios", [
+        "Comprendí a fondo el modelo media-varianza: el riesgo depende de las covarianzas, no solo de la volatilidad individual.",
+        "Aprendí a resolver optimización con restricciones (SLSQP) y a construir la frontera eficiente.",
+        "Reforcé la importancia de validar los resultados con métricas (Sharpe, Sortino) antes de confiar en ellos."]),
+    ("Bernilla Sánchez, Juan Diego", "24200049", "Algoritmo genético NSGA-II", [
+        "Entendí la optimización multiobjetivo y la dominancia de Pareto: no hay un único óptimo, sino un frente.",
+        "Aprendí a usar DEAP y los operadores genéticos (selección, cruce SBX, mutación).",
+        "Comprendí cómo medir la convergencia con hypervolume e IGD."]),
+    ("Cerna Sifuentes, Augusto Nicolás", "24200053", "Programación Dinámica (Bellman)", [
+        "Comprendí la ecuación de Bellman aplicada a un problema real (rebalanceo multiperiodo).",
+        "Aprendí a modelar el estado de forma tratable (discretización) para evitar la explosión combinatoria.",
+        "Reforcé cómo los costos de transacción cambian la política óptima."]),
+    ("López Padilla, Enzo Fabrizio", "24200165", "Backend / API (FastAPI)", [
+        "Aprendí a construir una API REST con FastAPI y a exponer el motor de cálculo de forma limpia.",
+        "Entendí los Server-Sent Events (SSE) para transmitir la ejecución de los algoritmos en vivo.",
+        "Valoré los modelos Pydantic para tipar y documentar los contratos de la API."]),
+    ("Rodríguez Pérez, Santiago de Jesús", "24200064", "Frontend / React", [
+        "Aprendí a desarrollar una SPA con React + Vite + TypeScript y a consumir una API.",
+        "Reforcé la visualización de datos con Plotly y la importancia de la claridad (tooltips, ayudas).",
+        "Comprendí cómo animar los procesos para hacer visible el funcionamiento de un algoritmo."]),
+    ("Anselmo Albornoz, Félix Moroni", "24200183", "Análisis de complejidad", [
+        "Aprendí a medir empíricamente el tiempo de ejecución y a ajustar el orden de complejidad (log-log vs. semi-log).",
+        "Comprendí la relación entre la teoría (O, Θ, Ω) y el comportamiento real de los algoritmos.",
+        "Reforcé por qué la restricción de cardinalidad convierte un problema exponencial en polinómico."]),
+    ("Goitia Peves, Angelo Diego", "24200184", "Algoritmos complementarios", [
+        "Implementé y entendí Branch & Bound (poda por cota) y Simulated Annealing (criterio de Metrópolis).",
+        "Aprendí Risk Parity y la idea de igualar la contribución de riesgo de cada activo.",
+        "Comprendí las ventajas y limitaciones de cada paradigma al compararlos."]),
+    ("Grijalva De La Cruz, Rony Smith", "24200058", "Datos y calidad", [
+        "Aprendí a obtener y limpiar datos financieros (yfinance) y a calcular retornos, μ y Σ.",
+        "Comprendí la importancia de un dataset reproducible (offline) para pruebas y demos.",
+        "Reforcé el manejo de la calidad de datos: faltantes, duplicados y valores anómalos."]),
+    ("Huamanchahua Huayanay, Óscar", "24200161", "Base de datos y persistencia", [
+        "Aprendí a integrar MongoDB Atlas y a diseñar el documento de corrida con esquema versionado e índices.",
+        "Comprendí la utilidad de un fallback local (JSON) para no depender de la nube en desarrollo.",
+        "Reforcé buenas prácticas de seguridad: no versionar credenciales (.env, .gitignore)."]),
+    ("Luera Collazos, Jeremy Alessandro", "24200185", "Asesor IA y backtesting", [
+        "Aprendí a integrar un modelo de IA (Google Gemini) para interpretar resultados en lenguaje natural.",
+        "Comprendí el backtesting out-of-sample y por qué el desempeño cae fuera de muestra.",
+        "Reforcé métricas de riesgo avanzadas (VaR, CVaR, drawdown) y la generación de reportes PDF."]),
+    ("Vargas Chota, Piero Carlinho", "24200085", "Integración y despliegue", [
+        "Aprendí a contenerizar y desplegar un sistema full-stack (Docker, Render, Vercel).",
+        "Comprendí la configuración de variables de entorno, CORS y la conexión frontend↔backend en producción.",
+        "Reforcé el valor de la documentación (informe APA, diagramas UML) y del control de versiones (Git/GitHub)."]),
 ]
 URLS = {
     "app": "https://optimizador-portafolio-ada-eq3.vercel.app",
@@ -294,12 +333,17 @@ slide_bullets("Referencias", [
 
 # ═══════════ LECCIONES APRENDIDAS (1 por integrante) ═══════════
 slide_divisor("—", "Lecciones aprendidas")
-for nom, cod in INTEGRANTES:
+for nom, cod, rol, lecciones in INTEGRANTES:
     s = prs.slides.add_slide(BLANK); _fondo(s, BLANCO)
     _barra(s, f"Lecciones aprendidas — {nom.split(',')[0]}", "Reflexión individual")
-    _txt(s, 0.8, 1.7, 11.7, 0.6, f"{nom}  ·  {cod}", 18, AZUL, bold=True)
-    _txt(s, 0.8, 2.6, 11.7, 4.0, "•  (Completar con el aporte y el aprendizaje individual en el proyecto.)",
-         18, NEGRO)
+    _txt(s, 0.8, 1.5, 11.7, 0.5, f"{nom}  ·  {cod}", 18, AZUL, bold=True)
+    _txt(s, 0.8, 2.1, 11.7, 0.5, f"Foco en el proyecto: {rol}", 14, GRAN, italic=True)
+    tb = s.shapes.add_textbox(Inches(0.9), Inches(2.9), Inches(11.5), Inches(4.0)); tf = tb.text_frame; tf.word_wrap = True
+    for i, l in enumerate(lecciones):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        r = p.add_run(); r.text = "•  " + l
+        r.font.size = Pt(17); r.font.color.rgb = NEGRO; r.font.name = "Calibri"
+        p.space_after = Pt(10)
 
 prs.save(DOCS / "Presentacion_W14.pptx")
 print(f"Presentación generada con {len(prs.slides._sldIdLst)} slides")
