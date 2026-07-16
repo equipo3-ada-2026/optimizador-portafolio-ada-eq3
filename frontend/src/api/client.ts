@@ -55,6 +55,29 @@ export async function runComplexity(p: Partial<SidebarParams>): Promise<Complexi
   return data
 }
 
+export interface AdvisorContext { contexto: Record<string, unknown>; resumen: string; fuente: string; modelo: string | null }
+export interface AdvisorAnswer { respuesta: string; fuente: string; modelo: string | null }
+
+export async function getAdvisorContext(p: Partial<SidebarParams>): Promise<AdvisorContext> {
+  const { data } = await http.post('/api/advisor/context', p)
+  return data
+}
+
+export async function askAdvisor(p: Partial<SidebarParams> & { pregunta: string; contexto: Record<string, unknown> }): Promise<AdvisorAnswer> {
+  const { data } = await http.post('/api/advisor/ask', p)
+  return data
+}
+
+export interface Corrida {
+  id: string; creado: string; modulo: string
+  parametros: Record<string, unknown>; resumen: Record<string, unknown>
+}
+
+export async function listRuns(limite = 50): Promise<{ corridas: Corrida[] }> {
+  const { data } = await http.get(`/api/runs?limite=${limite}`)
+  return data
+}
+
 // Descarga un archivo (Excel/PDF) devuelto por un endpoint POST.
 export async function downloadFile(path: string, body: unknown, filename: string): Promise<void> {
   const res = await http.post(path, body, { responseType: 'blob' })
