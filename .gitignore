@@ -1,0 +1,41 @@
+# ─── Python ───
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+ENV/
+
+# ─── Entorno / secretos ───
+.env
+*.local
+
+# ─── Node / frontend ───
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ─── Datos generados (se conserva data_cache/precios_offline.parquet versionado) ───
+data_cache/*.tmp
+# historial de corridas (estado de runtime)
+data_cache/runs.json
+# caché de datos en vivo (no reproducible)
+data_cache/precios_live_cache.parquet
+*.log
+
+# ─── SO / editores ───
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ─── Reportes generados en runtime ───
+backend/_generated/
+*.pdf.tmp
