@@ -24,6 +24,7 @@ const NAV = [
   { to: '/modulo2', label: '🧬 M2 · NSGA-II (GA)' },
   { to: '/modulo3', label: '♟️ M3 · Prog. Dinámica' },
   { to: '/modulo4', label: '🏆 M4 · Comparación' },
+  { to: '/pasoapaso', label: '🔬 Ejecución paso a paso' },
   { to: '/complejidad', label: '⏱️ Análisis de Complejidad' },
   { to: '/asesor', label: '🤖 Asesor IA' },
   { to: '/historial', label: '🗂️ Historial' },

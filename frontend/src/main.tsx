@@ -8,6 +8,7 @@ import Home from './pages/Home'
 import Modulo1 from './pages/Modulo1'
 import Modulo2 from './pages/Modulo2'
 import Modulo3 from './pages/Modulo3'
+import PasoAPaso from './pages/PasoAPaso'
 import Placeholder from './pages/Placeholder'
 
 // HashRouter: compatible con hosting estático (GitHub Pages) sin config de servidor.
@@ -21,6 +22,7 @@ const router = createHashRouter([
       { path: 'modulo2', element: <Modulo2 /> },
       { path: 'modulo3', element: <Modulo3 /> },
       { path: 'modulo4', element: <Placeholder titulo="🏆 Módulo 4 · Comparación cruzada" desc="GA vs DP vs Markowitz vs Buy&Hold con ranking automático." /> },
+      { path: 'pasoapaso', element: <PasoAPaso /> },
       { path: 'complejidad', element: <Placeholder titulo="⏱️ Análisis de Complejidad" desc="Tiempo de ejecución empírico vs. tamaño del problema." /> },
       { path: 'asesor', element: <Placeholder titulo="🤖 Asesor IA" desc="Interpretación de resultados en lenguaje natural." /> },
       { path: 'historial', element: <Placeholder titulo="🗂️ Historial de corridas" desc="Corridas guardadas en la base de datos." /> },

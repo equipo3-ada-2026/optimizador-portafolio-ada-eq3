@@ -93,5 +93,5 @@ def _incluir(nombre_modulo: str) -> None:
 
 
 for _r in ["data", "markowitz", "nsga2", "dp", "compare", "extra",
-           "complexity", "advisor", "report", "runs"]:
+           "complexity", "advisor", "report", "runs", "stream"]:
     _incluir(_r)

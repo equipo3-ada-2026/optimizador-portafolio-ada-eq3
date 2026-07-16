@@ -13,6 +13,9 @@ import type {
 // En prod, VITE_API_URL apunta al backend desplegado (Render, etc.).
 const baseURL = import.meta.env.VITE_API_URL ?? ''
 
+// Base para EventSource (SSE) y descargas directas. En dev queda '' (proxy de Vite).
+export const API_BASE = baseURL
+
 export const http = axios.create({ baseURL, timeout: 120000 })
 
 export async function getConfig(): Promise<AppConfig> {
