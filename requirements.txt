@@ -27,6 +27,7 @@ reportlab>=4.0          # PDF profesional
 
 # --- Persistencia ---
 pymongo>=4.6            # MongoDB Atlas (opcional; hay fallback JSON)
+dnspython>=2.6         # requerido para las URIs mongodb+srv:// de Atlas
 
 # --- Asesor IA (opcional) — Google Gemini ---
 google-genai>=0.3
