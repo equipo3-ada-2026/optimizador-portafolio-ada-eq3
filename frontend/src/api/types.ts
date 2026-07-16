@@ -115,3 +115,25 @@ export interface NSGA2Response {
   parametros: Record<string, number>
   run_id?: string
 }
+
+// ─── Módulo 3 · Programación Dinámica ───
+export interface DPMetricas {
+  riqueza_final: number
+  retorno_total: number
+  sharpe: number
+  max_drawdown: number
+  costo_acumulado?: number
+}
+
+export interface DPResponse {
+  tickers: string[]
+  grid: number[]
+  tabla_dp: number[][]        // [periodo][estado]
+  politica: number[][]
+  trayectoria_dp: number[]    // asignación elegida por periodo
+  eventos_rebalanceo: { periodo: number; turnover: number; costo: number }[]
+  estrategias: { buy_hold: Serie; dp: Serie; siempre: Serie }
+  metricas: { buy_hold: DPMetricas; dp: DPMetricas; siempre: DPMetricas }
+  parametros: Record<string, number>
+  run_id?: string
+}

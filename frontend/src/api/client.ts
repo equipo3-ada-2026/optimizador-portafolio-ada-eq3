@@ -3,6 +3,7 @@ import axios from 'axios'
 import type {
   AppConfig,
   DataLoadResponse,
+  DPResponse,
   MarkowitzResponse,
   NSGA2Response,
   SidebarParams,
@@ -31,6 +32,11 @@ export async function optimizeMarkowitz(p: Partial<SidebarParams> & { guardar?: 
 
 export async function optimizeNSGA2(p: Partial<SidebarParams> & { guardar?: boolean }): Promise<NSGA2Response> {
   const { data } = await http.post('/api/nsga2/optimize', p)
+  return data
+}
+
+export async function optimizeDP(p: Partial<SidebarParams> & { guardar?: boolean }): Promise<DPResponse> {
+  const { data } = await http.post('/api/dp/optimize', p)
   return data
 }
 
