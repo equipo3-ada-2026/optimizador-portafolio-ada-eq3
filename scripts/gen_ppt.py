@@ -345,5 +345,5 @@ for nom, cod, rol, lecciones in INTEGRANTES:
         r.font.size = Pt(17); r.font.color.rgb = NEGRO; r.font.name = "Calibri"
         p.space_after = Pt(10)
 
-prs.save(DOCS / "Presentacion_W14.pptx")
+prs.save(DOCS / "Presentacion_Proyecto_W14.pptx")
 print(f"Presentación generada con {len(prs.slides._sldIdLst)} slides")

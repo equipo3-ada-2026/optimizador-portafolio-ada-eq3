@@ -42,7 +42,7 @@ def main() -> None:
 
     # Documentos principales
     _copiar(DOCS / "Informe_Proyecto_W14.docx", DEST / "Informe_Proyecto_W14.docx")
-    _copiar(DOCS / "Presentacion_W14.pptx", DEST / "Presentacion_W14.pptx")
+    _copiar(DOCS / "Presentacion_Proyecto_W14.pptx", DEST / "Presentacion_Proyecto_W14.pptx")
     _copiar(RAIZ / "README.md", DEST / "README.md")
 
     # Notebooks (ejecutados)
