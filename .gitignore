@@ -14,6 +14,8 @@ ENV/
 # ─── Entorno / secretos ───
 .env
 *.local
+# credenciales reales (con contraseñas) — NUNCA versionar
+docs/credenciales_privado.txt
 
 # ─── Node / frontend ───
 node_modules/

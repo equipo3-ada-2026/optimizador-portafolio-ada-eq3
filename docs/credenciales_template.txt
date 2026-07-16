@@ -2,9 +2,9 @@
  CORREO DE CREDENCIALES  (enviar a: ecanchor@unmsm.edu.pe)
 ═══════════════════════════════════════════════════════════════════════════════
 
-Asunto: Credenciales Proyecto Final - [NombreEquipo] - ADA 2026-II
+Asunto: Credenciales Proyecto Final - Equipo 3 - ADA 2026-II
 
-Credenciales del Equipo: [Nombre o Numero del Equipo]
+Credenciales del Equipo: Equipo 3
 
 INTEGRANTES:
 - Arboleda Sanchez, Ericka Sofia / 24200047
@@ -20,18 +20,18 @@ INTEGRANTES:
 - Vargas Chota, Piero Carlinho / 24200085
 
 GMAIL:
-   Email: [email del equipo]@gmail.com
-   Password: [contraseña]
+   Email: equipo3.ada.2026@gmail.com
+   Password: [ver docs/credenciales_privado.txt — NO se versiona]
 
 GITHUB:
-   Email: [email del equipo]@gmail.com
-   Password: [contraseña]
-   Username: [usuario de GitHub]
+   Email: equipo3.ada.2026@gmail.com
+   Password: [ver docs/credenciales_privado.txt — NO se versiona]
+   Username: equipo3-ada-2026
    Repositorio: [URL del repositorio]
 
 DESPLIEGUE (Render + Vercel/GitHub Pages):
-   Email: [email del equipo]@gmail.com
-   Password: [contraseña]
+   Email: equipo3.ada.2026@gmail.com
+   Password: [ver docs/credenciales_privado.txt — NO se versiona]
    URL backend (API):  [https://xxxx.onrender.com]
    URL frontend (app): [https://xxxx.vercel.app]
 
@@ -56,7 +56,7 @@ The George Washington University (EE.UU.) — ecr@gwu.edu
 Proyecto: Ernesto Investing AI
 Sistema Web de Optimización de Portafolio de Inversión Bursátil usando Inteligencia Artificial
 
-Equipo: [Nombre o Numero del Equipo]
+Equipo: Equipo 3
 Integrantes (UNMSM):
    Arboleda Sánchez, Ericka Sofía
    Bernilla Sánchez, Juan Diego
