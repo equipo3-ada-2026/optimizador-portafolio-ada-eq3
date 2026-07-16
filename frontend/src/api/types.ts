@@ -137,3 +137,33 @@ export interface DPResponse {
   parametros: Record<string, number>
   run_id?: string
 }
+
+// ─── Módulo 4 · Comparación cruzada ───
+export interface MetodoMetricas {
+  riqueza_final: number
+  retorno_total: number
+  retorno_anual: number
+  volatilidad: number
+  sharpe: number
+  sortino: number
+  var_95: number
+  cvar_95: number
+  max_drawdown: number
+}
+
+export interface MetodoComparado {
+  nombre: string
+  tipo: string
+  serie: number[]
+  metricas: MetodoMetricas
+  pesos: Record<string, number> | null
+}
+
+export interface CompareResponse {
+  tickers: string[]
+  fechas: string[]
+  metodos: MetodoComparado[]
+  ranking: { por_sharpe: string[]; por_riqueza: string[]; ganador: string }
+  parametros: Record<string, number | string>
+  run_id?: string
+}

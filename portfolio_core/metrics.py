@@ -155,3 +155,27 @@ def resumen_portafolio(pesos: np.ndarray, mu: np.ndarray, sigma: np.ndarray,
         out["riqueza_final"] = round(float(riqueza.iloc[-1]), 2)
         out["max_drawdown"] = round(max_drawdown(riqueza), 4)
     return out
+
+
+def metricas_desde_riqueza(riqueza, capital: float = CAPITAL_INICIAL) -> dict:
+    """
+    Métricas calculadas directamente desde una serie de riqueza (para comparar
+    estrategias de forma homogénea, sin depender de los pesos).
+    """
+    s = np.asarray(riqueza, dtype=float)
+    ret = np.diff(s) / s[:-1]
+    vol = float(ret.std() * np.sqrt(DIAS_TRADING_ANIO)) if len(ret) else 0.0
+    sharpe = float(ret.mean() / ret.std() * np.sqrt(DIAS_TRADING_ANIO)) if ret.std() > 0 else 0.0
+    return {
+        "riqueza_final": round(float(s[-1]), 2),
+        "retorno_total": round(float(s[-1] / capital - 1), 4),
+        "retorno_anual": round(float(ret.mean() * DIAS_TRADING_ANIO), 4),
+        "volatilidad": round(vol, 4),
+        "sharpe": round(sharpe, 4),
+        "sortino": round(float(ret.mean() * DIAS_TRADING_ANIO /
+                               (np.sqrt(np.mean(np.square(ret[ret < 0]))) * np.sqrt(DIAS_TRADING_ANIO)))
+                         if (ret < 0).any() else 0.0, 4),
+        "var_95": round(valor_en_riesgo(ret, 0.95), 4),
+        "cvar_95": round(cvar(ret, 0.95), 4),
+        "max_drawdown": round(max_drawdown(s), 4),
+    }

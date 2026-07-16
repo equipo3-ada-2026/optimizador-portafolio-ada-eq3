@@ -2,6 +2,7 @@
 import axios from 'axios'
 import type {
   AppConfig,
+  CompareResponse,
   DataLoadResponse,
   DPResponse,
   MarkowitzResponse,
@@ -40,6 +41,11 @@ export async function optimizeNSGA2(p: Partial<SidebarParams> & { guardar?: bool
 
 export async function optimizeDP(p: Partial<SidebarParams> & { guardar?: boolean }): Promise<DPResponse> {
   const { data } = await http.post('/api/dp/optimize', p)
+  return data
+}
+
+export async function runComparison(p: Partial<SidebarParams> & { incluir_extra?: boolean }): Promise<CompareResponse> {
+  const { data } = await http.post('/api/compare/run', p)
   return data
 }
 
