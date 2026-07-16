@@ -62,12 +62,22 @@ def main() -> None:
                    "guion_video.md", "credenciales_template.txt"]:
         _copiar(DOCS / nombre, DEST / "documentos" / nombre)
 
-    # Archivos de enlaces (formato del curso)
+    # Archivos de enlaces (nomenclatura exacta del curso, Sección 8.1)
     (DEST / "URL_sistema_desplegado.txt").write_text(URLS, encoding="utf-8")
     (DEST / "Link_a_Video_Expo_Demo_sistema_desplegado_YT.txt").write_text(VIDEO, encoding="utf-8")
 
+    # Carpeta de código: la directiva la llama 'streamlit/'; nuestro stack es React+FastAPI.
+    sistema = DEST / "sistema (React+FastAPI, equivalente a streamlit)"
+    sistema.mkdir(parents=True, exist_ok=True)
+    _copiar(RAIZ / "requirements.txt", sistema / "requirements.txt")
+    _copiar(RAIZ / "README.md", sistema / "README.md")
+    (sistema / "NOTA.txt").write_text(
+        "El proyecto usa React (frontend) + FastAPI (backend) en lugar de Streamlit, "
+        "opción avalada por las Indicaciones Adicionales V3 (que admiten GitHub Pages / Streamlit / "
+        "ngrok y listan FastAPI + MongoDB). El código fuente completo está en 'codigo_fuente.zip' "
+        "(equivalente a app.py + pages/) y también en el repositorio de GitHub.\n", encoding="utf-8")
     # Código fuente completo (solo archivos versionados: sin .env, node_modules, venv)
-    subprocess.run(["git", "archive", "--format=zip", "-o", str(DEST / "codigo_fuente.zip"), "HEAD"],
+    subprocess.run(["git", "archive", "--format=zip", "-o", str(sistema / "codigo_fuente.zip"), "HEAD"],
                    cwd=RAIZ, check=True)
 
     # Zip de toda la carpeta de entrega
