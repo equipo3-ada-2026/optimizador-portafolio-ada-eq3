@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Plot from '../components/Plot'
 import { Card, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
+import TarjetaTeoria from '../components/TarjetaTeoria'
 import { optimizeDP, downloadFile } from '../api/client'
 import type { DPResponse } from '../api/types'
 
@@ -57,6 +58,8 @@ export default function Modulo3() {
         discretizada en una grilla. Compara <strong>Buy&Hold</strong>, <strong>DP Optimizado</strong> y
         <strong> Siempre Rebalancear</strong>.
       </p>
+
+      <TarjetaTeoria modulo="modulo3" />
 
       {error && <ErrorBox mensaje={error} />}
 

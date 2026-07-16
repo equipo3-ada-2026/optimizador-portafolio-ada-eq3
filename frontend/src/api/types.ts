@@ -181,6 +181,7 @@ export interface AnalisisComplejidad {
   sizes: number[]
   times: number[]
   ajuste: AjusteComplejidad
+  teorica?: { notacion: string; justificacion: string }
 }
 export interface ComplexityResponse {
   analisis: AnalisisComplejidad[]

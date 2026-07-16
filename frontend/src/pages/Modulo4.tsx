@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Plot from '../components/Plot'
 import { Card, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
+import TarjetaTeoria from '../components/TarjetaTeoria'
 import { runComparison, downloadFile } from '../api/client'
 import type { CompareResponse } from '../api/types'
 
@@ -49,6 +50,8 @@ export default function Modulo4() {
         NSGA-II (GA), DP Optimizado y Risk Parity. Curvas de riqueza superpuestas, métricas comparadas,
         tabla resumen y <strong>ranking automático</strong>.
       </p>
+
+      <TarjetaTeoria modulo="modulo4" />
 
       {error && <ErrorBox mensaje={error} />}
 

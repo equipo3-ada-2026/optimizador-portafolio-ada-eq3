@@ -91,14 +91,20 @@ def analisis_completo(precios, mu, sigma, tickers) -> dict:
     times = [_medir(lambda n=n: mk.frontera_eficiente(mu, sigma, n)) for n in sizes]
     resultados.append({"algoritmo": "Markowitz (frontera)", "variable": "nº de puntos",
                        "sizes": sizes, "times": [round(t, 5) for t in times],
-                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=False)})
+                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=False),
+                       "teorica": {"notacion": "O(n)",
+                                   "justificacion": "n puntos de la frontera; cada punto resuelve una "
+                                   "optimización SLSQP de costo (aprox.) constante en el nº de activos. Lineal en n."}})
 
     # 2) NSGA-II — vs. nº de generaciones (esperado O(n))
     sizes = [10, 20, 30, 50, 70, 100]
     times = [_medir(lambda g=g: ga.optimizar_nsga2(mu, sigma, tickers, poblacion=40, generaciones=g)) for g in sizes]
     resultados.append({"algoritmo": "NSGA-II (genético)", "variable": "nº de generaciones",
                        "sizes": sizes, "times": [round(t, 5) for t in times],
-                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=False)})
+                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=False),
+                       "teorica": {"notacion": "O(NGEN · M · MU²)",
+                                   "justificacion": "Por generación, el ordenamiento no dominado de NSGA-II cuesta "
+                                   "O(M·MU²) (M objetivos, MU individuos). Con MU fijo, es lineal en NGEN."}})
 
     # 3) DP — núcleo de la recurrencia de Bellman vs. nº de estados (esperado O(S²):
     #    doble bucle estado×estado por periodo). Se aísla del cálculo de anclas (SLSQP),
@@ -107,7 +113,10 @@ def analisis_completo(precios, mu, sigma, tickers) -> dict:
     times = [_medir(lambda S=S: _nucleo_bellman(S, T=40)) for S in sizes]
     resultados.append({"algoritmo": "Prog. Dinámica (recurrencia Bellman)", "variable": "nº de estados",
                        "sizes": sizes, "times": [round(t, 5) for t in times],
-                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=False)})
+                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=False),
+                       "teorica": {"notacion": "O(T · S²)",
+                                   "justificacion": "La recurrencia V_t(a)=max_a'[…] evalúa, para cada uno de los S "
+                                   "estados y T periodos, una transición sobre los S estados destino: T·S·S."}})
 
     # 4) Branch & Bound — vs. nº de activos (peor caso exponencial)
     sizes = [3, 4, 5, 6, 7, 8, 9, 10]
@@ -118,6 +127,9 @@ def analisis_completo(precios, mu, sigma, tickers) -> dict:
         times.append(_medir(lambda m2=m2, s2=s2, tk=tk: extra_mod.branch_and_bound_cardinalidad(m2, s2, tk, K=3)))
     resultados.append({"algoritmo": "Branch & Bound", "variable": "nº de activos",
                        "sizes": sizes, "times": [round(t, 5) for t in times],
-                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=True)})
+                       "ajuste": _ajustar_complejidad(sizes, times, permitir_exp=True),
+                       "teorica": {"notacion": "O(2ⁿ) peor caso · O(nᴷ) acotado",
+                                   "justificacion": "El árbol de inclusión/exclusión tiene 2ⁿ hojas en el peor "
+                                   "caso; la poda por cota y la restricción de cardinalidad K lo reducen a ~O(nᴷ)."}})
 
     return {"analisis": resultados}

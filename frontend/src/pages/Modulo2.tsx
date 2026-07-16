@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Plot from '../components/Plot'
 import { Card, Metric, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
+import TarjetaTeoria from '../components/TarjetaTeoria'
 import { optimizeNSGA2, downloadFile } from '../api/client'
 import type { NSGA2Response, PortafolioGA } from '../api/types'
 
@@ -71,6 +72,8 @@ export default function Modulo2() {
         Genera el <strong>frente de Pareto</strong>, lo compara con la frontera de Markowitz y extrae 3 portafolios
         representativos. Observa la evolución generación a generación y la convergencia (hypervolume ↑, IGD ↓).
       </p>
+
+      <TarjetaTeoria modulo="modulo2" />
 
       {error && <ErrorBox mensaje={error} />}
 

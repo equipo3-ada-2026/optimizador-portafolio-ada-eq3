@@ -57,9 +57,15 @@ export default function Complejidad() {
                 layout={{ xaxis: { title: { text: a.variable } }, yaxis: { title: { text: 'Tiempo (s)' } },
                   legend: { orientation: 'h', y: -0.25 } }} />
               <div className="hint" style={{ marginTop: 8 }}>
-                Ajuste: <strong>{a.ajuste.modelo}</strong>
-                {a.ajuste.exponente != null && <> · exponente p={a.ajuste.exponente}</>} · R²={a.ajuste.r2}
+                <strong>Empírico:</strong> {a.ajuste.modelo}
+                {a.ajuste.exponente != null && <> · p={a.ajuste.exponente}</>} · R²={a.ajuste.r2}
               </div>
+              {a.teorica && (
+                <div style={{ marginTop: 8, padding: '8px 10px', background: '#f2f5fb', borderRadius: 8, fontSize: 12 }}>
+                  <strong style={{ color: 'var(--granate)' }}>Teórico: {a.teorica.notacion}</strong>
+                  <div style={{ color: 'var(--texto-suave)', marginTop: 2 }}>{a.teorica.justificacion}</div>
+                </div>
+              )}
             </Card>
           ))}
         </div>

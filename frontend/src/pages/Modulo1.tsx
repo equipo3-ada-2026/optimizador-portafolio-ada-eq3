@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Plot from '../components/Plot'
 import { Card, Metric, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
+import TarjetaTeoria from '../components/TarjetaTeoria'
 import { useParams } from '../context/ParamsContext'
 import { loadData, optimizeMarkowitz, downloadFile } from '../api/client'
 import type { DataLoadResponse, MarkowitzResponse } from '../api/types'
@@ -45,6 +46,8 @@ export default function Modulo1() {
         covarianza (Σ). Resuelve con <strong>SLSQP</strong> los portafolios de <strong>máximo Sharpe</strong> y
         <strong> mínima varianza</strong>, y construye la <strong>frontera eficiente</strong> (Markowitz, 1952).
       </p>
+
+      <TarjetaTeoria modulo="modulo1" />
 
       {error && <ErrorBox mensaje={error} />}
 

@@ -26,6 +26,7 @@ const NAV = [
   { to: '/modulo4', label: '🏆 M4 · Comparación' },
   { to: '/pasoapaso', label: '🔬 Ejecución paso a paso' },
   { to: '/complejidad', label: '⏱️ Análisis de Complejidad' },
+  { to: '/fundamentos', label: '📚 Fundamentos ADA' },
   { to: '/asesor', label: '🤖 Asesor IA' },
   { to: '/reporte', label: '📄 Backtesting & PDF' },
   { to: '/historial', label: '🗂️ Historial' },
