@@ -185,3 +185,15 @@ export interface AnalisisComplejidad {
 export interface ComplexityResponse {
   analisis: AnalisisComplejidad[]
 }
+
+// ─── Backtesting ───
+export interface BacktestResponse {
+  tickers: string[]
+  fecha_corte: string
+  fraccion_train: number
+  pesos: Record<string, number>
+  in_sample: MetodoMetricas
+  out_sample: MetodoMetricas
+  serie_train: Serie
+  serie_test: Serie
+}

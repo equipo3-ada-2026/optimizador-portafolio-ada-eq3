@@ -2,6 +2,7 @@
 import axios from 'axios'
 import type {
   AppConfig,
+  BacktestResponse,
   CompareResponse,
   ComplexityResponse,
   DataLoadResponse,
@@ -65,6 +66,11 @@ export async function getAdvisorContext(p: Partial<SidebarParams>): Promise<Advi
 
 export async function askAdvisor(p: Partial<SidebarParams> & { pregunta: string; contexto: Record<string, unknown> }): Promise<AdvisorAnswer> {
   const { data } = await http.post('/api/advisor/ask', p)
+  return data
+}
+
+export async function runBacktest(p: Partial<SidebarParams>): Promise<BacktestResponse> {
+  const { data } = await http.post('/api/backtest/run', p)
   return data
 }
 

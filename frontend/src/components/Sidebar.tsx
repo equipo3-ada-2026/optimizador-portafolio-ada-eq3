@@ -27,6 +27,7 @@ const NAV = [
   { to: '/pasoapaso', label: '🔬 Ejecución paso a paso' },
   { to: '/complejidad', label: '⏱️ Análisis de Complejidad' },
   { to: '/asesor', label: '🤖 Asesor IA' },
+  { to: '/reporte', label: '📄 Backtesting & PDF' },
   { to: '/historial', label: '🗂️ Historial' },
 ]
 
