@@ -32,12 +32,12 @@ GITHUB:
 DESPLIEGUE (Render + Vercel/GitHub Pages):
    Email: equipo3.ada.2026@gmail.com
    Password: [ver docs/credenciales_privado.txt — NO se versiona]
-   URL backend (API):  [https://xxxx.onrender.com]
-   URL frontend (app): [https://xxxx.vercel.app]
+   URL backend (API):  https://optimizador-portafolio-ada-eq3-api.onrender.com
+   URL frontend (app): https://optimizador-portafolio-ada-eq3.vercel.app
 
 LINKS:
-   Sistema Web:   [URL del sistema desplegado]
-   GitHub Pages:  [URL de GitHub Pages]
+   Sistema Web:   https://optimizador-portafolio-ada-eq3.vercel.app
+   GitHub Pages:  (no aplica — se usa Vercel)
    Video YouTube 1: [URL]
    Video YouTube 2: [URL] (si hay varios)
 
@@ -71,9 +71,9 @@ Integrantes (UNMSM):
    Vargas Chota, Piero Carlinho
 
 ENLACES:
-   Sistema Web: [URL del sistema desplegado]
+   Sistema Web: https://optimizador-portafolio-ada-eq3.vercel.app
    Repositorio GitHub: https://github.com/equipo3-ada-2026/optimizador-portafolio-ada-eq3
-   GitHub Pages: [URL de GitHub Pages]
+   GitHub Pages: (no aplica — se usa Vercel)
 
 HERRAMIENTAS UTILIZADAS:
    Python: https://www.python.org/

@@ -97,9 +97,9 @@ Copiar `.env.example` a `.env`. Todo es opcional:
 | Recurso | URL |
 |---------|-----|
 | Repositorio | https://github.com/equipo3-ada-2026/optimizador-portafolio-ada-eq3 |
-| Sistema web (frontend) | _[por completar]_ |
-| API (backend) | _[por completar]_ |
-| GitHub Pages | _[por completar]_ |
+| **Sistema web (frontend)** | **https://optimizador-portafolio-ada-eq3.vercel.app** |
+| API (backend) | https://optimizador-portafolio-ada-eq3-api.onrender.com |
+| API — documentación | https://optimizador-portafolio-ada-eq3-api.onrender.com/docs |
 | Video YouTube | _[por completar]_ |
 
 ## 👥 Equipo
