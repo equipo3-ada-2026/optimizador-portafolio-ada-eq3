@@ -2,7 +2,7 @@
 // hacia atrás), comparación de 3 estrategias y timeline de rebalanceos.
 import { useEffect, useRef, useState } from 'react'
 import Plot from '../components/Plot'
-import { Card, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
+import { Card, Spinner, ErrorBox, HelpBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 import TarjetaTeoria from '../components/TarjetaTeoria'
 import { optimizeDP, downloadFile } from '../api/client'
@@ -60,6 +60,14 @@ export default function Modulo3() {
       </p>
 
       <TarjetaTeoria modulo="modulo3" />
+
+      <HelpBox>
+        <ul>
+          <li><b>Ejecutar DP</b> resuelve la recurrencia de Bellman y anima el llenado de la <b>tabla DP</b> (del último periodo al primero).</li>
+          <li>Cada celda V(estado, periodo) es el mejor valor futuro; la política elige la asignación óptima.</li>
+          <li>Compara la riqueza de <b>Buy&Hold</b>, <b>DP Optimizado</b> y <b>Siempre Rebalancear</b>; la ✕ marca cuándo el DP rebalancea.</li>
+        </ul>
+      </HelpBox>
 
       {error && <ErrorBox mensaje={error} />}
 

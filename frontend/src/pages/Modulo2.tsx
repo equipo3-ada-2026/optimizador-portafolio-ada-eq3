@@ -2,9 +2,10 @@
 // (hypervolume/IGD), 3 portafolios representativos y simulación de riqueza.
 import { useEffect, useRef, useState } from 'react'
 import Plot from '../components/Plot'
-import { Card, Metric, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
+import { Card, Metric, Spinner, ErrorBox, HelpBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 import TarjetaTeoria from '../components/TarjetaTeoria'
+import { g } from '../data/glosario'
 import { optimizeNSGA2, downloadFile } from '../api/client'
 import type { NSGA2Response, PortafolioGA } from '../api/types'
 
@@ -75,6 +76,14 @@ export default function Modulo2() {
 
       <TarjetaTeoria modulo="modulo2" />
 
+      <HelpBox>
+        <ul>
+          <li><b>Ejecutar NSGA-II</b> evoluciona una población y anima el <b>frente de Pareto</b> generación a generación.</li>
+          <li>Cada punto es un portafolio no dominado; el color indica su Sharpe. Usa ▶️/el slider para reproducir.</li>
+          <li>La convergencia se ve cuando el <b>hypervolume sube</b> y el <b>IGD baja</b>.</li>
+        </ul>
+      </HelpBox>
+
       {error && <ErrorBox mensaje={error} />}
 
       <div className="row" style={{ marginBottom: 20 }}>
@@ -92,10 +101,10 @@ export default function Modulo2() {
       {r && snap && (
         <>
           <div className="metrics" style={{ marginBottom: 20 }}>
-            <Metric label="Sharpe (máx.)" value={num(r.representativos.max_sharpe.sharpe)} tono="buena" />
-            <Metric label="Puntos en el frente" value={r.frente.length} />
-            <Metric label="Hypervolume final" value={num(r.convergencia.hypervolume.at(-1) ?? 0, 4)} sub="↑ mejor" />
-            <Metric label="IGD final" value={num(r.convergencia.igd.at(-1) ?? 0, 4)} sub="↓ mejor" />
+            <Metric label="Sharpe (máx.)" value={num(r.representativos.max_sharpe.sharpe)} tono="buena" ayuda={g('sharpe')} />
+            <Metric label="Puntos en el frente" value={r.frente.length} ayuda={g('pareto')} />
+            <Metric label="Hypervolume final" value={num(r.convergencia.hypervolume.at(-1) ?? 0, 4)} sub="↑ mejor" ayuda={g('hypervolume')} />
+            <Metric label="IGD final" value={num(r.convergencia.igd.at(-1) ?? 0, 4)} sub="↓ mejor" ayuda={g('igd')} />
             <Metric label="Riqueza final" value={usd(r.metricas.riqueza_final ?? 0)} />
           </div>
 

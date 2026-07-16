@@ -2,7 +2,7 @@
 // tabla resumen y ranking automático de todos los métodos.
 import { useState } from 'react'
 import Plot from '../components/Plot'
-import { Card, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
+import { Card, Spinner, ErrorBox, HelpBox, pct, usd, num } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 import TarjetaTeoria from '../components/TarjetaTeoria'
 import { runComparison, downloadFile } from '../api/client'
@@ -52,6 +52,14 @@ export default function Modulo4() {
       </p>
 
       <TarjetaTeoria modulo="modulo4" />
+
+      <HelpBox>
+        <ul>
+          <li><b>Ejecutar comparación</b> corre todos los métodos sobre los mismos datos y los ordena por Sharpe.</li>
+          <li>Compara la <b>riqueza superpuesta</b>, las barras por métrica y la tabla; el ganador se resalta arriba.</li>
+          <li>Exporta todo a Excel con una hoja por método.</li>
+        </ul>
+      </HelpBox>
 
       {error && <ErrorBox mensaje={error} />}
 

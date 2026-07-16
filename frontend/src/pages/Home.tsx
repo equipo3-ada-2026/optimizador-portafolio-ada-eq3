@@ -1,6 +1,7 @@
 // Página de inicio: descripción del sistema y de los módulos/algoritmos.
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Card } from '../components/ui'
+import { Card, Stepper } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 
 const MODULOS = [
@@ -21,8 +22,25 @@ const EXTRAS = [
 
 export default function Home() {
   const { config } = useParams()
+  const [verIntro, setVerIntro] = useState(() => localStorage.getItem('ocultarIntro') !== '1')
+  const cerrarIntro = () => { setVerIntro(false); localStorage.setItem('ocultarIntro', '1') }
+
   return (
     <div>
+      {verIntro && (
+        <div className="onboarding">
+          <button className="cerrar" onClick={cerrarIntro} aria-label="Cerrar">×</button>
+          <span className="badge">👋 Bienvenido</span>
+          <h2 style={{ marginTop: 8 }}>Optimiza un portafolio con algoritmos del curso</h2>
+          <p>
+            Ajusta los parámetros en la barra lateral y sigue el flujo recomendado. Cada módulo implementa un
+            algoritmo de ADA y lo muestra de forma interactiva; en <Link to="/pasoapaso" style={{ color: '#e0b64a' }}>Ejecución paso a paso</Link> puedes
+            ver cómo corre el código en vivo, y en <Link to="/fundamentos" style={{ color: '#e0b64a' }}>Fundamentos</Link> las definiciones teóricas.
+          </p>
+          <Stepper pasos={['Cargar datos (M1)', 'Optimizar (M1–M3)', 'Comparar (M4)', 'Interpretar (Asesor IA)']} />
+        </div>
+      )}
+
       <div className="badge">Análisis y Diseño de Algoritmos · UNMSM-FISI · 2026-II</div>
       <h1 className="page-title" style={{ marginTop: 12 }}>{config?.proyecto ?? 'Ernesto Investing AI'}</h1>
       <p className="page-desc">

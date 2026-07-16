@@ -2,8 +2,9 @@
 // óptimos, simulación de riqueza y exportación a Excel.
 import { useState } from 'react'
 import Plot from '../components/Plot'
-import { Card, Metric, Spinner, ErrorBox, pct, usd, num } from '../components/ui'
+import { Card, Metric, Spinner, ErrorBox, HelpBox, pct, usd, num } from '../components/ui'
 import TarjetaTeoria from '../components/TarjetaTeoria'
+import { g } from '../data/glosario'
 import { useParams } from '../context/ParamsContext'
 import { loadData, optimizeMarkowitz, downloadFile } from '../api/client'
 import type { DataLoadResponse, MarkowitzResponse } from '../api/types'
@@ -48,6 +49,15 @@ export default function Modulo1() {
       </p>
 
       <TarjetaTeoria modulo="modulo1" />
+
+      <HelpBox>
+        <ul>
+          <li><b>Cargar Datos</b>: descarga/carga los precios y muestra su calidad y correlación.</li>
+          <li><b>Ejecutar Optimizador</b>: calcula la frontera y los portafolios óptimos.</li>
+          <li>La <b>frontera eficiente</b> muestra el mínimo riesgo (eje X) para cada retorno (eje Y). La ⭐ es el máximo Sharpe.</li>
+          <li>Pasa el cursor por el ícono ⓘ de cada métrica para ver su definición.</li>
+        </ul>
+      </HelpBox>
 
       {error && <ErrorBox mensaje={error} />}
 
@@ -107,12 +117,12 @@ export default function Modulo1() {
       {mk && (
         <>
           <div className="metrics" style={{ marginBottom: 20 }}>
-            <Metric label="Ratio de Sharpe" value={num(mk.metricas.sharpe)} tono="buena" sub="máx. Sharpe" />
-            <Metric label="Ratio de Sortino" value={num(mk.metricas.sortino)} sub="riesgo a la baja" />
-            <Metric label="Volatilidad" value={pct(mk.metricas.volatilidad)} sub="anualizada" />
-            <Metric label="Retorno anual" value={pct(mk.metricas.retorno_anual)} />
+            <Metric label="Ratio de Sharpe" value={num(mk.metricas.sharpe)} tono="buena" sub="máx. Sharpe" ayuda={g('sharpe')} />
+            <Metric label="Ratio de Sortino" value={num(mk.metricas.sortino)} sub="riesgo a la baja" ayuda={g('sortino')} />
+            <Metric label="Volatilidad" value={pct(mk.metricas.volatilidad)} sub="anualizada" ayuda={g('volatilidad')} />
+            <Metric label="Retorno anual" value={pct(mk.metricas.retorno_anual)} ayuda={g('retorno_anual')} />
             <Metric label="Riqueza final" value={usd(mk.metricas.riqueza_final ?? 0)} sub={`de ${usd(params.capital)}`} />
-            <Metric label="Máx. Drawdown" value={pct(mk.metricas.max_drawdown ?? 0)} tono="mala" />
+            <Metric label="Máx. Drawdown" value={pct(mk.metricas.max_drawdown ?? 0)} tono="mala" ayuda={g('drawdown')} />
           </div>
 
           <div className="grid-2">

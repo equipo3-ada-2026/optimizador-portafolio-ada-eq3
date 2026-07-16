@@ -122,3 +122,42 @@ table.tabla tbody tr:hover { background: #f9fafc; }
 .consola .cline .fase { color: var(--dorado-2); }
 .exec-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
 @media (max-width: 980px) { .exec-grid { grid-template-columns: 1fr; } }
+
+/* ─── Tooltip (ⓘ) ─── */
+.tip { position: relative; display: inline-block; margin-left: 5px; cursor: help; outline: none; }
+.tip-ico { color: var(--azul); font-size: 12px; opacity: .7; }
+.tip:hover .tip-ico, .tip:focus .tip-ico { opacity: 1; }
+.tip-bubble {
+  position: absolute; left: 50%; bottom: 140%; transform: translateX(-50%);
+  background: #16264a; color: #eef1f8; padding: 8px 11px; border-radius: 8px; width: 240px;
+  font-size: 12px; line-height: 1.45; font-weight: 400; text-transform: none; letter-spacing: normal;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transition: opacity .15s; z-index: 50;
+}
+.tip:hover .tip-bubble, .tip:focus .tip-bubble { opacity: 1; visibility: visible; }
+.tip-bubble::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: #16264a; }
+
+/* ─── Caja de ayuda ─── */
+.helpbox { background: #f2f7f4; border: 1px solid #cfe3d8; border-radius: 10px; padding: 4px 14px; margin-bottom: 16px; }
+.helpbox summary { cursor: pointer; font-weight: 600; color: var(--verde); padding: 8px 0; font-size: 13px; }
+.helpbox-body { font-size: 13px; color: var(--texto); padding: 4px 0 12px; line-height: 1.55; }
+.helpbox-body ul { margin: 6px 0; padding-left: 20px; }
+
+/* ─── Stepper ─── */
+.stepper { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 18px; }
+.step { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--texto-suave); padding: 6px 12px;
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 20px; }
+.step.on { border-color: var(--dorado); color: var(--azul); font-weight: 600; }
+.step-n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--borde); color: var(--texto-suave); font-size: 12px; font-weight: 700; }
+.step.on .step-n { background: var(--dorado); color: #23180a; }
+.step-arrow { color: var(--borde); margin-left: 4px; }
+
+/* ─── Banner onboarding ─── */
+.onboarding { background: linear-gradient(110deg, var(--azul), #16264a); color: #eef1f8; border-radius: 14px;
+  padding: 20px 24px; margin-bottom: 22px; position: relative; box-shadow: var(--sombra); }
+.onboarding h2 { margin: 0 0 6px; color: #fff; }
+.onboarding p { margin: 0 0 12px; color: #c7d2e8; font-size: 14px; max-width: 720px; }
+.onboarding .cerrar { position: absolute; top: 12px; right: 14px; background: transparent; border: none;
+  color: #9fb0d0; font-size: 20px; cursor: pointer; }
+.onboarding .badge { background: rgba(255,255,255,.14); color: #fff; }
