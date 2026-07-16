@@ -1,8 +1,3 @@
-# ═══════════════════════════════════════════════════════════════════════
-#  Ernesto Investing AI — Dependencias Python (motor + backend)
-#  Python 3.10+  (probado en 3.12)
-# ═══════════════════════════════════════════════════════════════════════
-
 # --- Núcleo numérico / datos ---
 numpy>=1.26
 pandas>=2.0
