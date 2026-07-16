@@ -1,0 +1,23 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Render Blueprint — Backend FastAPI (Ernesto Investing AI)
+#  Crear un servicio web conectando este repo en https://render.com
+# ═══════════════════════════════════════════════════════════════════════
+services:
+  - type: web
+    name: ernesto-investing-ai-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.5"
+      - key: USE_LIVE_DATA
+        value: "false"            # true para descargar de Yahoo Finance en producción
+      - key: CORS_ORIGINS
+        value: "https://ernesto-investing-ai.vercel.app"   # ajustar a la URL del frontend
+      # Configurar como "secret" en el panel de Render (no versionar):
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
