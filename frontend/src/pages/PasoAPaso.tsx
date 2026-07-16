@@ -6,7 +6,7 @@ import { Card, ErrorBox } from '../components/ui'
 import { useParams } from '../context/ParamsContext'
 import { API_BASE } from '../api/client'
 
-type Algo = 'markowitz' | 'nsga2' | 'dp'
+type Algo = 'markowitz' | 'nsga2' | 'dp' | 'branch_and_bound' | 'simulated_annealing'
 
 interface Estado { tipo: string; [k: string]: unknown }
 interface LineaConsola { paso: number; fase: string; texto: string }
@@ -15,6 +15,8 @@ const ALGOS: { id: Algo; nombre: string }[] = [
   { id: 'markowitz', nombre: '📊 Markowitz (frontera)' },
   { id: 'nsga2', nombre: '🧬 NSGA-II (genético)' },
   { id: 'dp', nombre: '♟️ Programación Dinámica' },
+  { id: 'branch_and_bound', nombre: '🌳 Branch & Bound (cardinalidad)' },
+  { id: 'simulated_annealing', nombre: '🔥 Simulated Annealing' },
 ]
 
 export default function PasoAPaso() {
@@ -159,6 +161,25 @@ function EstadoGrafico({ estado }: { estado: Estado | null }) {
         hovertemplate: 'estado %{x} · periodo %{y}<br>V=%{z}<extra></extra>' }]}
       layout={{ title: { text: `Backward induction — periodo ${estado.periodo}` },
         xaxis: { title: { text: 'Estado' } }, yaxis: { title: { text: 'Periodo' }, autorange: 'reversed' } }} />
+  }
+
+  if (estado.tipo === 'bb') {
+    return <Plot height={340}
+      data={[{ x: estado.x as number[], y: estado.y as number[], type: 'scatter', mode: 'lines+markers',
+        line: { color: '#1F3864', shape: 'hv' }, marker: { color: '#C5961A' }, name: 'Mejor Sharpe' }]}
+      layout={{ title: { text: `Explorados ${estado.explorados} · Podados ${estado.podados}` },
+        xaxis: { title: { text: 'Hojas evaluadas' } }, yaxis: { title: { text: 'Mejor Sharpe' } } }} />
+  }
+
+  if (estado.tipo === 'sa') {
+    return <Plot height={340}
+      data={[
+        { x: estado.x as number[], y: estado.actual as number[], type: 'scatter', mode: 'lines',
+          line: { color: '#C5961A' }, name: 'Sharpe actual' },
+        { x: estado.x as number[], y: estado.mejor as number[], type: 'scatter', mode: 'lines',
+          line: { color: '#1F3864', width: 3 }, name: 'Mejor Sharpe' },
+      ]}
+      layout={{ xaxis: { title: { text: 'Iteración' } }, yaxis: { title: { text: 'Sharpe' } }, legend: { orientation: 'h', y: -0.2 } }} />
   }
 
   return <div className="spinner-box">Estado: {estado.tipo}</div>

@@ -17,6 +17,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import dp as dp_mod
+from . import extra as extra_mod
 from . import markowitz as mk
 from . import nsga2 as ga
 from .config import TASA_LIBRE_RIESGO
@@ -170,3 +171,64 @@ def pasos_dp(precios, mu, sigma, tickers, horizonte=12, costo_transaccion=0.001,
                      estado={"tipo": "dp", "z": [fila[:] for fila in z], "grid": grid, "periodo": t},
                      fase=f"Periodo {t}")
     yield emitir(7, "Política óptima calculada. Simulando Buy&Hold / DP / Siempre Rebalancear.", fase="Fin")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Branch & Bound — exploración del árbol con poda (reutiliza el motor)
+# ─────────────────────────────────────────────────────────────────────────────
+def pasos_branch_and_bound(mu, sigma, tickers, K: int = 3):
+    res = extra_mod.branch_and_bound_cardinalidad(mu, sigma, tickers, K=K)
+    paso = 0
+    hist_x, hist_y = [], []
+    explor = podados = 0
+    mejor = -1e9
+
+    def emitir(linea, consola, estado=None, fase=""):
+        nonlocal paso; paso += 1
+        return {"tipo": "paso", "paso": paso, "fase": fase, "linea": linea,
+                "consola": consola, "estado": estado}
+
+    yield emitir(0, f"Selección con cardinalidad K={K}. Objetivo: máximo Sharpe.", fase="Init")
+    for ev in res["traza"]:
+        e = ev["evento"]
+        if e == "incluir":
+            yield emitir(5, f"Rama: INCLUIR {ev['activo']} (nivel {ev['nivel']}).", fase="Branch")
+        elif e == "excluir":
+            yield emitir(5, f"Rama: EXCLUIR {ev['activo']} (nivel {ev['nivel']}).", fase="Branch")
+        elif e == "podar":
+            podados += 1
+            yield emitir(3, f"✂️ PODAR: cota {ev['cota']} ≤ mejor {ev['mejor']} (incluidos {ev['incluidos']}).", fase="Bound")
+        elif e == "hoja":
+            explor += 1
+            hist_x.append(explor); hist_y.append(max(mejor, -0.0 if mejor < -1e8 else mejor))
+            yield emitir(4, f"Hoja: {ev['incluidos']} → Sharpe {ev['sharpe']}.", fase="Hoja",
+                         estado={"tipo": "bb", "x": hist_x[:], "y": [round(v, 4) for v in hist_y],
+                                 "explorados": explor, "podados": podados})
+        elif e == "mejora":
+            mejor = ev["sharpe"]
+            if hist_y:
+                hist_y[-1] = mejor
+            yield emitir(4, f"⭐ Nuevo mejor: {ev['incluidos']} Sharpe {ev['sharpe']}.", fase="Mejora")
+    yield emitir(6, f"Óptimo: {res['seleccion']} · Sharpe {res['sharpe']} · explorados {res['nodos_explorados']}, podados {res['nodos_podados']}.", fase="Fin")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Simulated Annealing — recocido simulado (reutiliza el motor)
+# ─────────────────────────────────────────────────────────────────────────────
+def pasos_simulated_annealing(mu, sigma, tickers):
+    res = extra_mod.simulated_annealing(mu, sigma, tickers, alpha=0.90)
+    paso = 0
+    xs, actual, mejor = [], [], []
+
+    def emitir(linea, consola, estado=None, fase=""):
+        nonlocal paso; paso += 1
+        return {"tipo": "paso", "paso": paso, "fase": fase, "linea": linea,
+                "consola": consola, "estado": estado}
+
+    yield emitir(0, "Solución inicial aleatoria; temperatura T=T0.", fase="Init")
+    for ev in res["traza"]:
+        xs.append(ev["iter"]); actual.append(ev["sharpe_actual"]); mejor.append(ev["mejor_sharpe"])
+        yield emitir([2, 3, 4, 5],
+                     f"T={ev['temp']}: perturbación + Metropolis · iter {ev['iter']} · Sharpe actual {ev['sharpe_actual']} · mejor {ev['mejor_sharpe']} · enfriando.",
+                     estado={"tipo": "sa", "x": xs[:], "actual": actual[:], "mejor": mejor[:]}, fase="Recocido")
+    yield emitir(6, f"Mejor solución: Sharpe {res['sharpe']} en {res['iteraciones']} iteraciones.", fase="Fin")

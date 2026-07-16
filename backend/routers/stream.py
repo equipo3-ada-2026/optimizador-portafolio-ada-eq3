@@ -80,3 +80,25 @@ async def stream_dp(
                              horizonte=horizonte, costo_transaccion=costo_transaccion, paso_grilla=paso_grilla)
     return StreamingResponse(_sse(pasos, tracing.CODIGO["dp"], _DELAYS.get(velocidad, 0.25)),
                              media_type="text/event-stream", headers=_HEADERS)
+
+
+@router.get("/branch_and_bound")
+async def stream_bb(
+    tickers: str | None = None, inicio: str = FECHA_INICIO, fin: str = FECHA_FIN, use_live: bool = False,
+    k: int = Query(3, ge=1, le=5), velocidad: str = "medio",
+):
+    d = obtener_datos(_tickers(tickers), inicio, fin, use_live)
+    pasos = tracing.pasos_branch_and_bound(d["mu"].to_numpy(), d["sigma"].to_numpy(), d["tickers"], K=k)
+    return StreamingResponse(_sse(pasos, tracing.CODIGO["branch_and_bound"], _DELAYS.get(velocidad, 0.25)),
+                             media_type="text/event-stream", headers=_HEADERS)
+
+
+@router.get("/simulated_annealing")
+async def stream_sa(
+    tickers: str | None = None, inicio: str = FECHA_INICIO, fin: str = FECHA_FIN, use_live: bool = False,
+    velocidad: str = "medio",
+):
+    d = obtener_datos(_tickers(tickers), inicio, fin, use_live)
+    pasos = tracing.pasos_simulated_annealing(d["mu"].to_numpy(), d["sigma"].to_numpy(), d["tickers"])
+    return StreamingResponse(_sse(pasos, tracing.CODIGO["simulated_annealing"], _DELAYS.get(velocidad, 0.25)),
+                             media_type="text/event-stream", headers=_HEADERS)
