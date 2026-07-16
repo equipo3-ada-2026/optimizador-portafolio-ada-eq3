@@ -7,10 +7,50 @@ Uso:  python scripts/gen_codigo_explicado.py
 from __future__ import annotations
 
 import ast
+import re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PY_DIRS = ["portfolio_core", "backend"]
+FRONT_DIR = RAIZ / "frontend" / "src"
+
+# Declaraciones de funciones/componentes en TS/TSX (con comentario previo opcional).
+_DECL = re.compile(
+    r"(?P<comment>(?:^[ \t]*//.*\n)*)"
+    r"^[ \t]*(?:export\s+)?(?:default\s+)?"
+    r"(?:"
+    r"(?:async\s+)?function\s+(?P<fname>[A-Za-z0-9_]+)\s*\((?P<fargs>[^)]*)\)"
+    r"|(?:const|let)\s+(?P<cname>[A-Za-z0-9_]+)\s*(?::\s*[^=]+?)?=\s*(?:async\s+)?\((?P<cargs>[^)]*)\)\s*(?::[^=]+?)?=>"
+    r")",
+    re.MULTILINE,
+)
+
+
+def _short(txt: str, n: int = 70) -> str:
+    t = " ".join(txt.split())
+    return t if len(t) <= n else t[: n - 1] + "…"
+
+
+def extraer_frontend() -> list[dict]:
+    """Funciones/componentes del frontend (TS/TSX) por archivo, vía regex."""
+    resultado = []
+    archivos = sorted(FRONT_DIR.rglob("*.ts")) + sorted(FRONT_DIR.rglob("*.tsx"))
+    for path in archivos:
+        if path.name.endswith(".d.ts"):
+            continue
+        src = path.read_text(encoding="utf-8")
+        m0 = re.match(r"[ \t]*//[ \t]*(.*)", src)      # 1ra línea de comentario del archivo
+        filedoc = m0.group(1).strip() if m0 else "—"
+        items = []
+        for m in _DECL.finditer(src):
+            nombre = m.group("fname") or m.group("cname")
+            args = (m.group("fargs") or m.group("cargs") or "").strip()
+            coment = [l.strip().lstrip("/").strip() for l in (m.group("comment") or "").splitlines() if l.strip()]
+            items.append({"nombre": nombre, "firma": f"{nombre}({_short(args)})",
+                          "doc": coment[-1] if coment else "—"})
+        if items:
+            resultado.append({"archivo": path.relative_to(RAIZ).as_posix(), "doc": filedoc, "items": items})
+    return resultado
 
 
 def _sig(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
@@ -124,11 +164,15 @@ def main() -> None:
             continue
         out += _explicar_py(path)
 
-    out += ["## Frontend (TypeScript / React)", "",
-            "| Archivo | Propósito |", "|---|---|"]
-    for archivo, desc in FRONTEND:
-        out.append(f"| `{archivo}` | {desc} |")
-    out.append("")
+    out += ["## Frontend (TypeScript / React) — función por función", ""]
+    for f in extraer_frontend():
+        out += [f"### `{f['archivo']}`", ""]
+        if f["doc"] != "—":
+            out += [f"*{f['doc']}*", ""]
+        out += ["| Función / Componente | Firma | Qué hace |", "|---|---|---|"]
+        for it in f["items"]:
+            out.append(f"| `{it['nombre']}` | `{it['firma']}` | {it['doc']} |")
+        out.append("")
 
     destino = RAIZ / "docs" / "codigo_explicado.md"
     destino.write_text("\n".join(out), encoding="utf-8")

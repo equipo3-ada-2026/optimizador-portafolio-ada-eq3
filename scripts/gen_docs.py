@@ -26,7 +26,7 @@ from pptx.util import Inches as PInches, Pt as PPt
 from pptx.dml.color import RGBColor as PColor
 
 from portfolio_core import backtest, compare, complexity, data, schema_dict
-from gen_codigo_explicado import FRONTEND, extraer_python
+from gen_codigo_explicado import extraer_frontend, extraer_python
 
 DOCS = RAIZ / "docs"
 IMG = DOCS / "img"
@@ -449,8 +449,14 @@ for f in extraer_python():
           ["Función / Clase", "Firma", "Descripción"],
           [[it["nombre"], it["firma"], it["doc"]] for it in f["items"]], tam=8)
 h("8.2. Frontend (TypeScript / React)", 2)
-tabla("Módulos clave del frontend y su propósito.",
-      ["Archivo", "Propósito"], [[a, desc] for a, desc in FRONTEND], tam=9)
+par("Funciones y componentes de la interfaz, extraídos por archivo:")
+for f in extraer_frontend():
+    h(f["archivo"], 3)
+    if f["doc"] != "—":
+        par(f["doc"], sangria=False)
+    tabla(f"Funciones/componentes de {f['archivo']}.",
+          ["Función / Componente", "Firma", "Descripción"],
+          [[it["nombre"], it["firma"], it["doc"]] for it in f["items"]], tam=8)
 
 # ─────────────────────────── 9. CASOS DE PRUEBA ───────────────────────────
 h("9. Aseguramiento de calidad: casos de prueba", 1)

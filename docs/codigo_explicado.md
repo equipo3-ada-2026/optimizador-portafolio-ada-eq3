@@ -369,32 +369,257 @@ Documentación de referencia del código Python (backend/motor, extraído autom�
 | **clase `ParametrosComparacion`** | — | — |
 | **clase `ParametrosAsesor`** | — | — |
 
-## Frontend (TypeScript / React)
+## Frontend (TypeScript / React) — función por función
 
-| Archivo | Propósito |
-|---|---|
-| `frontend/src/api/client.ts` | Cliente HTTP tipado (axios) y helpers de descarga/SSE hacia el backend. |
-| `frontend/src/api/types.ts` | Tipos TypeScript espejo de los contratos JSON de la API. |
-| `frontend/src/context/ParamsContext.tsx` | Estado global de los parámetros (tickers, fechas, capital, algoritmos). |
-| `frontend/src/components/Layout.tsx` | Estructura general: sidebar + panel de datos + ruta activa. |
-| `frontend/src/components/Sidebar.tsx` | Navegación del sistema. |
-| `frontend/src/components/PanelDatos.tsx` | Vista aparte (colapsable) para configurar los datos del portafolio. |
-| `frontend/src/components/PanelParametros.tsx` | Sliders de parámetros de cada algoritmo, en su propio módulo. |
-| `frontend/src/components/Plot.tsx` | Envoltura de Plotly.js con el tema del proyecto. |
-| `frontend/src/components/ui.tsx` | Componentes reutilizables: Card, Metric, Info (tooltip), HelpBox, Stepper. |
-| `frontend/src/components/Modal.tsx` | Ventana flotante genérica (overlay, cierre con Esc/clic fuera). |
-| `frontend/src/components/ModalAlgoritmo.tsx` | Ventana flotante con la definición detallada de un algoritmo. |
-| `frontend/src/components/TarjetaTeoria.tsx` | Tarjeta 'Fundamento' por módulo, con botón que abre el modal. |
-| `frontend/src/data/algoritmos.ts` | Fichas detalladas de cada algoritmo (para el modal y Fundamentos). |
-| `frontend/src/data/fundamentos.ts` | Definiciones teóricas de ADA por sección y por módulo. |
-| `frontend/src/data/glosario.ts` | Glosario término→definición usado por los tooltips. |
-| `frontend/src/pages/Modulo1.tsx` | Página del Módulo 1: datos y Markowitz. |
-| `frontend/src/pages/Modulo2.tsx` | Página del Módulo 2: NSGA-II con frente de Pareto animado. |
-| `frontend/src/pages/Modulo3.tsx` | Página del Módulo 3: DP con tabla de Bellman animada. |
-| `frontend/src/pages/Modulo4.tsx` | Página del Módulo 4: comparación cruzada y ranking. |
-| `frontend/src/pages/PasoAPaso.tsx` | Ejecución paso a paso (SSE): código + consola + estado. |
-| `frontend/src/pages/Complejidad.tsx` | Análisis de complejidad empírica vs. teórica. |
-| `frontend/src/pages/Fundamentos.tsx` | Fundamentos de ADA: fichas de algoritmos y glosario. |
-| `frontend/src/pages/Asesor.tsx` | Asesor IA (chat con Gemini). |
-| `frontend/src/pages/Reporte.tsx` | Backtesting out-of-sample y descarga de reporte PDF. |
-| `frontend/src/pages/ModeloDatos.tsx` | Diccionario de datos servido por la API. |
+### `frontend/src/api/client.ts`
+
+*Cliente HTTP tipado hacia el backend FastAPI.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `getConfig` | `getConfig()` | — |
+| `loadData` | `loadData(p: Partial<SidebarParams>)` | — |
+| `optimizeMarkowitz` | `optimizeMarkowitz(p: Partial<SidebarParams> & { guardar?: boolean })` | — |
+| `optimizeNSGA2` | `optimizeNSGA2(p: Partial<SidebarParams> & { guardar?: boolean })` | — |
+| `optimizeDP` | `optimizeDP(p: Partial<SidebarParams> & { guardar?: boolean })` | — |
+| `runComparison` | `runComparison(p: Partial<SidebarParams> & { incluir_extra?: boolean })` | — |
+| `runComplexity` | `runComplexity(p: Partial<SidebarParams>)` | — |
+| `getAdvisorContext` | `getAdvisorContext(p: Partial<SidebarParams>)` | — |
+| `askAdvisor` | `askAdvisor(p: Partial<SidebarParams> & { pregunta: string; contexto: Record<stri…)` | — |
+| `runBacktest` | `runBacktest(p: Partial<SidebarParams>)` | — |
+| `getDiccionario` | `getDiccionario()` | — |
+| `listRuns` | `listRuns(limite = 50)` | — |
+| `downloadFile` | `downloadFile(path: string, body: unknown, filename: string)` | Descarga un archivo (Excel/PDF) devuelto por un endpoint POST. |
+
+### `frontend/src/data/glosario.ts`
+
+*Glosario de términos: definiciones breves reutilizadas por tooltips (ⓘ) y por la*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `g` | `g(clave: string)` | — |
+
+### `frontend/src/components/Layout.tsx`
+
+*Estructura general: sidebar fijo + panel de datos (donde aplica) + ruta activa.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Layout` | `Layout()` | — |
+
+### `frontend/src/components/Modal.tsx`
+
+*Ventana flotante (modal) reutilizable: overlay oscuro, cierre con Esc o clic fuera.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Modal` | `Modal({ titulo, onClose, children, ancho = 720 }: { titulo?: string; onClos…)` | — |
+| `h` | `h(e: KeyboardEvent)` | — |
+
+### `frontend/src/components/ModalAlgoritmo.tsx`
+
+*Ventana flotante con la definición DETALLADA de un algoritmo.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `ModalAlgoritmo` | `ModalAlgoritmo({ algoritmoId, onClose }: { algoritmoId: string; onClose: ()` | — |
+| `Seccion` | `Seccion({ titulo, children }: { titulo: string; children: ReactNode })` | — |
+
+### `frontend/src/components/PanelDatos.tsx`
+
+*Panel de "Datos del portafolio": vista aparte (colapsable) para configurar los*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `PanelDatos` | `PanelDatos()` | — |
+
+### `frontend/src/components/PanelParametros.tsx`
+
+*Panel de parámetros específicos de un algoritmo, para editarlos EN SU PROPIO*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Slider` | `Slider({ label, campo, min, max, step, fmt }: { label: string; campo: keyof …)` | — |
+| `PanelParametros` | `PanelParametros({ algo }: { algo: 'nsga2' | 'dp' })` | — |
+
+### `frontend/src/components/Plot.tsx`
+
+*Wrapper de Plotly usando la build minificada (plotly.js-dist-min) vía factory.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Plot` | `Plot({ data, layout, height = 380, style }: Props)` | — |
+
+### `frontend/src/components/Sidebar.tsx`
+
+*Sidebar: navegación del sistema. Los datos del portafolio y los parámetros de*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Sidebar` | `Sidebar()` | — |
+
+### `frontend/src/components/TarjetaTeoria.tsx`
+
+*Tarjeta "Fundamento" que resume la teoría ADA de un módulo (paradigma, definición*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `TarjetaTeoria` | `TarjetaTeoria({ modulo }: { modulo: keyof typeof TEORIA_MODULO })` | — |
+
+### `frontend/src/components/ui.tsx`
+
+*Componentes de interfaz reutilizables (tarjetas, métricas, spinner, disclaimer).*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Card` | `Card({ title, subtitle, children, right }: { title?: string; subtitle?: st…)` | — |
+| `Metric` | `Metric({ label, value, sub, tono, ayuda }: { label: string; value: string | …)` | — |
+| `Info` | `Info({ texto }: { texto: string })` | Icono ⓘ con explicación en hover/focus (accesible). |
+| `HelpBox` | `HelpBox({ titulo = '¿Cómo funciona esta sección?', children }: { titulo?: str…)` | Caja de ayuda colapsable por sección. |
+| `Stepper` | `Stepper({ pasos, activo }: { pasos: string[]; activo?: number })` | Indicador de pasos del flujo recomendado. |
+| `Spinner` | `Spinner({ texto = 'Calculando…' }: { texto?: string })` | — |
+| `ErrorBox` | `ErrorBox({ mensaje }: { mensaje: string })` | — |
+| `Disclaimer` | `Disclaimer({ texto }: { texto: string })` | — |
+| `pct` | `pct(x: number, d = 2)` | Formateadores |
+| `usd` | `usd(x: number)` | — |
+| `num` | `num(x: number, d = 2)` | — |
+
+### `frontend/src/context/ParamsContext.tsx`
+
+*Estado global de los parámetros del sidebar (compartido entre todos los módulos).*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `ParamsProvider` | `ParamsProvider({ children }: { children: ReactNode })` | — |
+| `setParams` | `setParams(p: Partial<SidebarParams>)` | — |
+| `useParams` | `useParams()` | — |
+
+### `frontend/src/pages/Asesor.tsx`
+
+*Asesor IA: interpreta los resultados de la optimización en lenguaje natural*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Asesor` | `Asesor()` | — |
+| `analizar` | `analizar()` | — |
+| `preguntar` | `preguntar(texto: string)` | — |
+| `enviar` | `enviar()` | — |
+
+### `frontend/src/pages/Complejidad.tsx`
+
+*Análisis de complejidad empírica: tiempo de ejecución vs. tamaño del problema,*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Complejidad` | `Complejidad()` | — |
+| `analizar` | `analizar()` | — |
+
+### `frontend/src/pages/Fundamentos.tsx`
+
+*Fundamentos de ADA: definiciones detalladas de los algoritmos (con ventana*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Fundamentos` | `Fundamentos()` | — |
+
+### `frontend/src/pages/Historial.tsx`
+
+*Historial de corridas guardadas (MongoDB Atlas o almacén JSON local).*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Historial` | `Historial()` | — |
+| `cargar` | `cargar()` | — |
+| `resumenTexto` | `resumenTexto(c: Corrida)` | — |
+
+### `frontend/src/pages/Home.tsx`
+
+*Página de inicio: descripción del sistema y de los módulos/algoritmos.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Home` | `Home()` | — |
+| `cerrarIntro` | `cerrarIntro()` | — |
+
+### `frontend/src/pages/ModeloDatos.tsx`
+
+*Modelo de Datos: renderiza el diccionario de datos (entidades, campos, catálogo)*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `ModeloDatos` | `ModeloDatos()` | — |
+
+### `frontend/src/pages/Modulo1.tsx`
+
+*Módulo 1 — Datos y Markowitz: carga de datos, frontera eficiente, portafolios*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Modulo1` | `Modulo1()` | — |
+| `cargarDatos` | `cargarDatos()` | — |
+| `optimizar` | `optimizar()` | — |
+| `exportar` | `exportar()` | — |
+
+### `frontend/src/pages/Modulo2.tsx`
+
+*Módulo 2 — NSGA-II (Algoritmo Genético): frente de Pareto animado, convergencia*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `sharpeDe` | `sharpeDe(r: number, v: number)` | — |
+| `PiePortafolio` | `PiePortafolio({ titulo, port }: { titulo: string; port: PortafolioGA })` | — |
+| `Modulo2` | `Modulo2()` | — |
+| `ejecutar` | `ejecutar()` | — |
+| `exportar` | `exportar()` | — |
+
+### `frontend/src/pages/Modulo3.tsx`
+
+*Módulo 3 — Programación Dinámica: tabla de Bellman (heatmap animado por inducción*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Modulo3` | `Modulo3()` | — |
+| `ejecutar` | `ejecutar()` | — |
+| `exportar` | `exportar()` | — |
+
+### `frontend/src/pages/Modulo4.tsx`
+
+*Módulo 4 — Comparación cruzada: overlay de riqueza, barras de métricas,*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Modulo4` | `Modulo4()` | — |
+| `ejecutar` | `ejecutar()` | — |
+| `exportar` | `exportar()` | — |
+| `barras` | `barras(titulo: string, fmtY: string, valor: (m: CompareResponse['metodos'][0])` | — |
+
+### `frontend/src/pages/PasoAPaso.tsx`
+
+*Ejecución paso a paso (SSE): muestra el código del algoritmo con la línea actual*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `PasoAPaso` | `PasoAPaso()` | — |
+| `detener` | `detener()` | — |
+| `construirUrl` | `construirUrl()` | — |
+| `iniciar` | `iniciar()` | — |
+| `EstadoGrafico` | `EstadoGrafico({ estado }: { estado: Estado | null })` | — |
+
+### `frontend/src/pages/Placeholder.tsx`
+
+*Página temporal para módulos aún en construcción (se reemplazan en hitos M2–M5).*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Placeholder` | `Placeholder({ titulo, desc }: { titulo: string; desc: string })` | — |
+
+### `frontend/src/pages/Reporte.tsx`
+
+*Backtesting out-of-sample + generación de reporte PDF profesional.*
+
+| Función / Componente | Firma | Qué hace |
+|---|---|---|
+| `Reporte` | `Reporte()` | — |
+| `backtest` | `backtest()` | — |
+| `pdf` | `pdf()` | — |
+| `filaMetrica` | `filaMetrica(label: string, campo: keyof BacktestResponse['in_sample'], esPct = tr…)` | — |
