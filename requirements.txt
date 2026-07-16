@@ -28,8 +28,8 @@ reportlab>=4.0          # PDF profesional
 # --- Persistencia ---
 pymongo>=4.6            # MongoDB Atlas (opcional; hay fallback JSON)
 
-# --- Asesor IA (opcional) ---
-anthropic>=0.40
+# --- Asesor IA (opcional) — Google Gemini ---
+google-genai>=0.3
 
 # --- Tests ---
 pytest>=8.0

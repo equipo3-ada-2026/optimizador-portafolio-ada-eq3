@@ -4,6 +4,7 @@ import type {
   AppConfig,
   DataLoadResponse,
   MarkowitzResponse,
+  NSGA2Response,
   SidebarParams,
 } from './types'
 
@@ -25,6 +26,11 @@ export async function loadData(p: Partial<SidebarParams>): Promise<DataLoadRespo
 
 export async function optimizeMarkowitz(p: Partial<SidebarParams> & { guardar?: boolean }): Promise<MarkowitzResponse> {
   const { data } = await http.post('/api/markowitz/optimize', p)
+  return data
+}
+
+export async function optimizeNSGA2(p: Partial<SidebarParams> & { guardar?: boolean }): Promise<NSGA2Response> {
+  const { data } = await http.post('/api/nsga2/optimize', p)
   return data
 }
 

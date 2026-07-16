@@ -6,6 +6,7 @@ import { ParamsProvider } from './context/ParamsContext'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Modulo1 from './pages/Modulo1'
+import Modulo2 from './pages/Modulo2'
 import Placeholder from './pages/Placeholder'
 
 // HashRouter: compatible con hosting estático (GitHub Pages) sin config de servidor.
@@ -16,7 +17,7 @@ const router = createHashRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'modulo1', element: <Modulo1 /> },
-      { path: 'modulo2', element: <Placeholder titulo="🧬 Módulo 2 · NSGA-II (GA)" desc="Optimización multiobjetivo con Algoritmo Genético y frente de Pareto animado." /> },
+      { path: 'modulo2', element: <Modulo2 /> },
       { path: 'modulo3', element: <Placeholder titulo="♟️ Módulo 3 · Programación Dinámica" desc="Rebalanceo de Bellman con costos de transacción y tabla DP animada." /> },
       { path: 'modulo4', element: <Placeholder titulo="🏆 Módulo 4 · Comparación cruzada" desc="GA vs DP vs Markowitz vs Buy&Hold con ranking automático." /> },
       { path: 'complejidad', element: <Placeholder titulo="⏱️ Análisis de Complejidad" desc="Tiempo de ejecución empírico vs. tamaño del problema." /> },

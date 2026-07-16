@@ -87,3 +87,31 @@ export interface MarkowitzResponse {
   metricas: Metricas
   run_id?: string
 }
+
+// ─── Módulo 2 · NSGA-II ───
+export interface PortafolioGA {
+  pesos: Record<string, number>
+  retorno: number
+  volatilidad: number
+  sharpe: number
+}
+
+export interface Snapshot {
+  generacion: number
+  puntos: { retorno: number; volatilidad: number }[]
+  hypervolume: number
+  igd: number
+}
+
+export interface NSGA2Response {
+  tickers: string[]
+  frente: PortafolioGA[]
+  representativos: { conservador: PortafolioGA; agresivo: PortafolioGA; max_sharpe: PortafolioGA }
+  convergencia: { generaciones: number[]; hypervolume: number[]; igd: number[] }
+  snapshots: Snapshot[]
+  markowitz_frontera: { retornos: number[]; volatilidades: number[]; sharpe: number[] }
+  riqueza: { buy_hold: Serie; rebalanceo: Serie; frecuencia: string }
+  metricas: Metricas
+  parametros: Record<string, number>
+  run_id?: string
+}

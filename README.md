@@ -70,7 +70,7 @@ pytest
 ### Configuración
 Copiar `.env.example` a `.env`. Todo es opcional:
 - `USE_LIVE_DATA=true` para descargar datos reales de Yahoo Finance (por defecto usa el dataset offline reproducible).
-- `ANTHROPIC_API_KEY` para el Asesor IA (sin clave usa un fallback determinista).
+- `GEMINI_API_KEY` para el Asesor IA con Google Gemini (sin clave usa un fallback determinista).
 - `MONGODB_URI` para persistir corridas en MongoDB Atlas (sin URI usa un JSON local).
 
 ---
