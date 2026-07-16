@@ -2,6 +2,8 @@
 
 **Sistema Web de Optimización de Portafolio de Inversión Bursátil usando Inteligencia Artificial**
 
+📦 Repositorio: https://github.com/equipo3-ada-2026/optimizador-portafolio-ada-eq3
+
 Proyecto Final del curso **Análisis y Diseño de Algoritmos (ADA)** — Universidad Nacional Mayor de San Marcos (UNMSM), Facultad de Ingeniería de Sistemas e Informática (FISI), Escuela de Ingeniería de Software. Ciclo **2026-II**.
 
 Integra dos temas centrales del curso — **Algoritmos Genéticos (NSGA-II)** y **Programación Dinámica (Bellman)** — aplicados a la optimización de un portafolio de 5 acciones mineras con operaciones en Perú (`FSM`, `VOLCABC1.LM`, `ABX.TO`, `BVN`, `BHP`), con datos de Yahoo Finance (2015–2024) y capital de $100,000.
@@ -94,6 +96,7 @@ Copiar `.env.example` a `.env`. Todo es opcional:
 
 | Recurso | URL |
 |---------|-----|
+| Repositorio | https://github.com/equipo3-ada-2026/optimizador-portafolio-ada-eq3 |
 | Sistema web (frontend) | _[por completar]_ |
 | API (backend) | _[por completar]_ |
 | GitHub Pages | _[por completar]_ |

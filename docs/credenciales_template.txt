@@ -27,7 +27,7 @@ GITHUB:
    Email: equipo3.ada.2026@gmail.com
    Password: [ver docs/credenciales_privado.txt — NO se versiona]
    Username: equipo3-ada-2026
-   Repositorio: [URL del repositorio]
+   Repositorio: https://github.com/equipo3-ada-2026/optimizador-portafolio-ada-eq3
 
 DESPLIEGUE (Render + Vercel/GitHub Pages):
    Email: equipo3.ada.2026@gmail.com
@@ -72,7 +72,7 @@ Integrantes (UNMSM):
 
 ENLACES:
    Sistema Web: [URL del sistema desplegado]
-   Repositorio GitHub: [URL del repo]
+   Repositorio GitHub: https://github.com/equipo3-ada-2026/optimizador-portafolio-ada-eq3
    GitHub Pages: [URL de GitHub Pages]
 
 HERRAMIENTAS UTILIZADAS:
