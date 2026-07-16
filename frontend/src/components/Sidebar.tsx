@@ -29,6 +29,7 @@ const NAV = [
   { to: '/asesor', label: '🤖 Asesor IA' },
   { to: '/reporte', label: '📄 Backtesting & PDF' },
   { to: '/historial', label: '🗂️ Historial' },
+  { to: '/modelo-datos', label: '🗃️ Modelo de Datos' },
 ]
 
 export default function Sidebar() {

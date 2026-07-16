@@ -1,0 +1,73 @@
+@startuml modelo_datos
+' ═══════════════════════════════════════════════════════════════════════
+'  Ernesto Investing AI — Diagrama de Datos (modelo lógico)
+'  Renderizar en https://www.plantuml.com/plantuml
+' ═══════════════════════════════════════════════════════════════════════
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam class {
+  BackgroundColor #F2F5FB
+  BorderColor #1F3864
+  FontColor #1a1f2b
+  HeaderBackgroundColor #1F3864
+  HeaderFontColor #FFFFFF
+}
+title Modelo de Datos — Ernesto Investing AI
+
+class Corrida <<MongoDB: runs>> {
+  + id : string  <<PK / _id>>
+  + schema_version : int
+  + creado : datetime (ISO-8601)
+  + modulo : enum {markowitz, nsga2, dp, comparacion}
+  + parametros : object
+  + resumen : object
+  + resultado : object
+  --
+  índices: {creado desc, modulo, schema_version}
+}
+
+class Proveniencia <<embebida>> {
+  + fuente : string
+  + tickers : string[]
+  + fecha_inicio : date
+  + fecha_fin : date
+  + n_registros : int
+  + fecha_descarga : datetime
+}
+
+class Empresa <<catálogo>> {
+  + ticker : string  <<PK>>
+  + nombre_completo : string
+  + nombre_corto : string
+  + sector : string
+  + bolsa : string
+  + descripcion : string
+}
+
+class DatosMercado <<derivado (no persistido)>> {
+  + precios : DataFrame[Fecha x ticker]
+  + retornos : DataFrame (log-returns)
+  + mu : vector (retorno anualizado)
+  + sigma : matriz (covarianza anualizada)
+}
+
+class Portafolio <<valor>> {
+  + pesos : map<ticker, float>  (Σ=1)
+  + retorno : float
+  + volatilidad : float
+  + sharpe : float
+}
+
+Corrida "1" *-- "1" Proveniencia : proveniencia
+Corrida "1" o-- "0..*" Portafolio : resultado/resumen
+Proveniencia "1" --> "1..*" Empresa : referencia (ticker)
+DatosMercado "1" --> "1..*" Empresa : se construye de
+Portafolio "1" --> "1..*" Empresa : pondera
+
+note bottom of DatosMercado
+  Se recalcula por petición (cacheado en memoria
+  por backend/engine.py); no se guarda en la BD.
+end note
+
+@enduml

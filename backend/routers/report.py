@@ -7,13 +7,14 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
 from ..engine import obtener_datos, submuestreo
+from ..responses import BacktestResp
 from ..schemas import ParametrosComparacion, ParametrosMarkowitz
 from portfolio_core import backtest, compare, report
 
 router = APIRouter(tags=["reporte"])
 
 
-@router.post("/api/backtest/run")
+@router.post("/api/backtest/run", response_model=BacktestResp)
 def correr_backtest(p: ParametrosMarkowitz) -> dict:
     d = obtener_datos(p.tickers, p.inicio, p.fin, p.use_live)
     res = backtest.backtest_out_of_sample(

@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 
 from ..engine import obtener_datos, submuestreo
 from ..exporting import dataframes_a_excel
+from ..responses import DPResp
 from ..schemas import ParametrosDP
 from portfolio_core import dp, persistence
 
@@ -31,12 +32,13 @@ def _resolver(p: ParametrosDP) -> dict:
     return res
 
 
-@router.post("/optimize")
+@router.post("/optimize", response_model=DPResp)
 def optimizar(p: ParametrosDP) -> dict:
     res = _resolver(p)
     if p.guardar:
         res["run_id"] = persistence.guardar_corrida(
             "dp", p.model_dump(), {"trayectoria": res["trayectoria_dp"]}, resumen=res["metricas"]["dp"],
+            proveniencia=obtener_datos(p.tickers, p.inicio, p.fin, p.use_live).get("proveniencia"),
         )
     return res
 

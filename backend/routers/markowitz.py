@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 
 from ..engine import obtener_datos, serie_a_json, submuestreo
 from ..exporting import dataframes_a_excel, pesos_a_df
+from ..responses import MarkowitzResp
 from ..schemas import ParametrosMarkowitz
 from portfolio_core import markowitz, metrics
 from portfolio_core import persistence
@@ -42,7 +43,7 @@ def _resolver(p: ParametrosMarkowitz) -> dict:
     }
 
 
-@router.post("/optimize")
+@router.post("/optimize", response_model=MarkowitzResp)
 def optimizar(p: ParametrosMarkowitz) -> dict:
     r = _resolver(p)
     salida = {
@@ -60,6 +61,7 @@ def optimizar(p: ParametrosMarkowitz) -> dict:
             p.model_dump(),
             {"max_sharpe": salida["max_sharpe"], "min_varianza": salida["min_varianza"]},
             resumen=salida["metricas"],
+            proveniencia=r["datos"].get("proveniencia"),
         )
     return salida
 

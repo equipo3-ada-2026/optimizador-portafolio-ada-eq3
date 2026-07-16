@@ -8,6 +8,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from ..engine import obtener_datos
+from ..responses import AdvisorAnswerResp, AdvisorContextResp
 from ..schemas import ParametrosAsesor, ParametrosBase
 from portfolio_core import advisor, compare
 
@@ -26,14 +27,14 @@ def _construir_contexto(p: ParametrosBase) -> dict:
     }
 
 
-@router.post("/context")
+@router.post("/context", response_model=AdvisorContextResp)
 def contexto(p: ParametrosBase) -> dict:
     ctx = _construir_contexto(p)
     inicial = advisor.asesorar(ctx, "")
     return {"contexto": ctx, "resumen": inicial["respuesta"], "fuente": inicial["fuente"], "modelo": inicial["modelo"]}
 
 
-@router.post("/ask")
+@router.post("/ask", response_model=AdvisorAnswerResp)
 def preguntar(p: ParametrosAsesor) -> dict:
     ctx = p.contexto or _construir_contexto(p)
     r = advisor.asesorar(ctx, p.pregunta)

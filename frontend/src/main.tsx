@@ -14,6 +14,7 @@ import Complejidad from './pages/Complejidad'
 import Asesor from './pages/Asesor'
 import Reporte from './pages/Reporte'
 import Historial from './pages/Historial'
+import ModeloDatos from './pages/ModeloDatos'
 
 // HashRouter: compatible con hosting estático (GitHub Pages) sin config de servidor.
 const router = createHashRouter([
@@ -31,6 +32,7 @@ const router = createHashRouter([
       { path: 'asesor', element: <Asesor /> },
       { path: 'reporte', element: <Reporte /> },
       { path: 'historial', element: <Historial /> },
+      { path: 'modelo-datos', element: <ModeloDatos /> },
     ],
   },
 ])

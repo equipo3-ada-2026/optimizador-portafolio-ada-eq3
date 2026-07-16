@@ -5,12 +5,13 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException
 
+from ..responses import RunsListResp
 from portfolio_core import persistence
 
 router = APIRouter(prefix="/api/runs", tags=["historial"])
 
 
-@router.get("")
+@router.get("", response_model=RunsListResp)
 def listar(limite: int = 50) -> dict:
     return {"corridas": persistence.listar_corridas(limite)}
 

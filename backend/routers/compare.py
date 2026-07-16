@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 
 from ..engine import obtener_datos, submuestreo
 from ..exporting import dataframes_a_excel, pesos_a_df
+from ..responses import CompareResp
 from ..schemas import ParametrosComparacion
 from portfolio_core import compare, persistence
 
@@ -27,7 +28,7 @@ def _resolver(p: ParametrosComparacion) -> dict:
     )
 
 
-@router.post("/run")
+@router.post("/run", response_model=CompareResp)
 def ejecutar(p: ParametrosComparacion) -> dict:
     res = _resolver(p)
     # Submuestreo de las series para el frontend
@@ -39,6 +40,7 @@ def ejecutar(p: ParametrosComparacion) -> dict:
         "comparacion", p.model_dump(),
         {"ranking": res["ranking"]},
         resumen={m["nombre"]: m["metricas"] for m in res["metodos"]},
+        proveniencia=obtener_datos(p.tickers, p.inicio, p.fin, p.use_live).get("proveniencia"),
     )
     return res
 

@@ -186,6 +186,17 @@ export interface ComplexityResponse {
   analisis: AnalisisComplejidad[]
 }
 
+// ─── Modelo de datos (diccionario) ───
+export interface CampoDic { nombre: string; tipo: string; descripcion: string; ejemplo: string }
+export interface EntidadDic { nombre: string; tipo: string; descripcion: string; campos: CampoDic[] }
+export interface EmpresaCat { ticker: string; nombre_completo: string; nombre_corto: string; sector: string; bolsa: string; descripcion: string }
+export interface DiccionarioResponse {
+  titulo: string
+  descripcion: string
+  entidades: EntidadDic[]
+  catalogo_empresas: EmpresaCat[]
+}
+
 // ─── Backtesting ───
 export interface BacktestResponse {
   tickers: string[]

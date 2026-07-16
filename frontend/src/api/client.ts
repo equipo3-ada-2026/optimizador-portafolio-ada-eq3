@@ -6,6 +6,7 @@ import type {
   CompareResponse,
   ComplexityResponse,
   DataLoadResponse,
+  DiccionarioResponse,
   DPResponse,
   MarkowitzResponse,
   NSGA2Response,
@@ -71,6 +72,11 @@ export async function askAdvisor(p: Partial<SidebarParams> & { pregunta: string;
 
 export async function runBacktest(p: Partial<SidebarParams>): Promise<BacktestResponse> {
   const { data } = await http.post('/api/backtest/run', p)
+  return data
+}
+
+export async function getDiccionario(): Promise<DiccionarioResponse> {
+  const { data } = await http.get('/api/schema/diccionario')
   return data
 }
 

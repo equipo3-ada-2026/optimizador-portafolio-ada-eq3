@@ -18,6 +18,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .responses import ConfigResp
+
 from portfolio_core.config import (
     DISCLAIMER,
     NOMBRE_PROYECTO,
@@ -66,7 +68,7 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@app.get("/api/config")
+@app.get("/api/config", response_model=ConfigResp)
 def config() -> dict:
     """Configuración por defecto que consume el frontend al iniciar."""
     return {
@@ -93,5 +95,5 @@ def _incluir(nombre_modulo: str) -> None:
 
 
 for _r in ["data", "markowitz", "nsga2", "dp", "compare", "extra",
-           "complexity", "advisor", "report", "runs", "stream"]:
+           "complexity", "advisor", "report", "runs", "stream", "schema"]:
     _incluir(_r)

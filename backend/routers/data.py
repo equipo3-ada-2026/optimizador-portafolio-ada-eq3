@@ -6,13 +6,14 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from ..engine import obtener_datos, serie_a_json, submuestreo
+from ..responses import DataLoadResp
 from ..schemas import ParametrosBase
 from portfolio_core.config import EMPRESAS_METADATA, nombre_corto
 
 router = APIRouter(prefix="/api/data", tags=["datos"])
 
 
-@router.post("/load")
+@router.post("/load", response_model=DataLoadResp)
 def cargar_datos(p: ParametrosBase) -> dict:
     """
     Descarga/carga precios y devuelve reporte de calidad + series de precios
@@ -42,6 +43,7 @@ def cargar_datos(p: ParametrosBase) -> dict:
     return {
         "tickers": d["tickers"],
         "fuente": "Yahoo Finance (en vivo)" if p.use_live else "Dataset offline (sintético reproducible)",
+        "proveniencia": d.get("proveniencia", {}),
         "reporte": tabla,
         "series_normalizadas": series,   # base 100
         "mu": {t: round(float(v), 6) for t, v in d["mu"].items()},

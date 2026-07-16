@@ -226,6 +226,8 @@ def preparar_datos(
     Pipeline completo: carga -> limpia -> retornos -> (mu, sigma) + reporte.
     Devuelve un dict serializable para el backend y reutilizable por el motor.
     """
+    if use_live is None:
+        use_live = os.getenv("USE_LIVE_DATA", "false").lower() in ("1", "true", "yes")
     precios = cargar_precios(tickers, inicio, fin, use_live)
     ret = retornos_log(precios)
     mu, sigma = estadisticas_anualizadas(ret)
@@ -236,4 +238,17 @@ def preparar_datos(
         "mu": mu,
         "sigma": sigma,
         "reporte": reporte_calidad(precios),
+        "proveniencia": proveniencia(precios, use_live),
+    }
+
+
+def proveniencia(precios: pd.DataFrame, use_live: bool) -> dict:
+    """Metadatos de procedencia de los datos (para trazabilidad y persistencia)."""
+    return {
+        "fuente": "Yahoo Finance (en vivo)" if use_live else "Dataset offline (sintético reproducible)",
+        "tickers": list(precios.columns),
+        "fecha_inicio": str(precios.index.min().date()),
+        "fecha_fin": str(precios.index.max().date()),
+        "n_registros": int(len(precios)),
+        "fecha_descarga": pd.Timestamp.now(tz="UTC").isoformat(),
     }

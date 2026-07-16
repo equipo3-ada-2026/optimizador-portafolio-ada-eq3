@@ -12,6 +12,7 @@ from fastapi.responses import StreamingResponse
 
 from ..engine import obtener_datos, serie_a_json, submuestreo
 from ..exporting import dataframes_a_excel, pesos_a_df
+from ..responses import NSGA2Resp
 from ..schemas import ParametrosNSGA2
 from portfolio_core import markowitz, metrics, nsga2, persistence
 
@@ -46,7 +47,7 @@ def _resolver(p: ParametrosNSGA2) -> dict:
     }
 
 
-@router.post("/optimize")
+@router.post("/optimize", response_model=NSGA2Resp)
 def optimizar(p: ParametrosNSGA2) -> dict:
     r = _resolver(p)
     salida = {
@@ -64,6 +65,7 @@ def optimizar(p: ParametrosNSGA2) -> dict:
         salida["run_id"] = persistence.guardar_corrida(
             "nsga2", p.model_dump(),
             {"representativos": r["res"]["representativos"]}, resumen=salida["metricas"],
+            proveniencia=r["datos"].get("proveniencia"),
         )
     return salida
 

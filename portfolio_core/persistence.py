@@ -12,12 +12,35 @@ from __future__ import annotations
 import json
 import os
 import uuid
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data_cache"
 DATA_DIR.mkdir(exist_ok=True)
 RUNS_JSON = DATA_DIR / "runs.json"
+
+# Versión del esquema del documento de corrida (permite migraciones futuras).
+SCHEMA_VERSION = 1
+
+
+@dataclass
+class Corrida:
+    """
+    Documento tipado de una corrida de optimización (colección MongoDB 'runs').
+    Ver el diccionario de datos en docs/diccionario_datos.md.
+    """
+    id: str
+    creado: str                        # ISO-8601 UTC
+    modulo: str                        # markowitz | nsga2 | dp | comparacion
+    parametros: dict                   # request Pydantic serializado
+    resumen: dict = field(default_factory=dict)        # métricas resumidas
+    resultado: dict = field(default_factory=dict)      # payload completo
+    proveniencia: dict = field(default_factory=dict)   # fuente/rango/fecha de los datos
+    schema_version: int = SCHEMA_VERSION
+
+    def to_doc(self) -> dict:
+        return asdict(self)
 
 
 class _JsonStore:
@@ -57,11 +80,15 @@ class _MongoStore:
     """Almacén MongoDB Atlas."""
 
     def __init__(self, uri: str, db_name: str):
-        from pymongo import MongoClient  # import perezoso
+        from pymongo import ASCENDING, DESCENDING, MongoClient  # import perezoso
 
         self.client = MongoClient(uri, serverSelectionTimeoutMS=4000)
         self.col = self.client[db_name]["runs"]
         self.col.database.client.admin.command("ping")  # valida conexión temprano
+        # Índices para consultas del historial (idempotente).
+        self.col.create_index([("creado", DESCENDING)], name="idx_creado")
+        self.col.create_index([("modulo", ASCENDING)], name="idx_modulo")
+        self.col.create_index([("schema_version", ASCENDING)], name="idx_schema")
 
     def guardar(self, doc: dict) -> str:
         self.col.insert_one({**doc, "_id": doc["id"]})
@@ -87,24 +114,31 @@ def _get_store():
 
 
 def guardar_corrida(modulo: str, parametros: dict, resultado: dict,
-                    resumen: dict | None = None) -> str:
-    """Persiste una corrida de optimización y devuelve su id."""
-    doc = {
-        "id": uuid.uuid4().hex[:12],
-        "creado": datetime.now(timezone.utc).isoformat(),
-        "modulo": modulo,
-        "parametros": parametros,
-        "resumen": resumen or {},
-        "resultado": resultado,
-    }
-    return _get_store().guardar(doc)
+                    resumen: dict | None = None, proveniencia: dict | None = None) -> str:
+    """Persiste una corrida de optimización (documento tipado) y devuelve su id."""
+    corrida = Corrida(
+        id=uuid.uuid4().hex[:12],
+        creado=datetime.now(timezone.utc).isoformat(),
+        modulo=modulo,
+        parametros=parametros,
+        resumen=resumen or {},
+        resultado=resultado,
+        proveniencia=proveniencia or {},
+    )
+    return _get_store().guardar(corrida.to_doc())
 
 
 def listar_corridas(limite: int = 50) -> list[dict]:
     """Lista metadatos de corridas recientes (sin el resultado completo)."""
-    return _get_store().listar(limite)
+    docs = _get_store().listar(limite)
+    for d in docs:
+        d.setdefault("schema_version", 0)  # retrocompatibilidad con docs previos
+    return docs
 
 
 def obtener_corrida(run_id: str) -> dict | None:
     """Recupera una corrida completa por id."""
-    return _get_store().obtener(run_id)
+    doc = _get_store().obtener(run_id)
+    if doc is not None:
+        doc.setdefault("schema_version", 0)
+    return doc
