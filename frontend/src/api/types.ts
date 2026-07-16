@@ -167,3 +167,21 @@ export interface CompareResponse {
   parametros: Record<string, number | string>
   run_id?: string
 }
+
+// ─── Análisis de complejidad ───
+export interface AjusteComplejidad {
+  modelo: string
+  exponente: number | null
+  r2: number
+  curva: number[]
+}
+export interface AnalisisComplejidad {
+  algoritmo: string
+  variable: string
+  sizes: number[]
+  times: number[]
+  ajuste: AjusteComplejidad
+}
+export interface ComplexityResponse {
+  analisis: AnalisisComplejidad[]
+}

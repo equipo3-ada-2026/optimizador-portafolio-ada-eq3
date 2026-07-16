@@ -10,6 +10,7 @@ import Modulo2 from './pages/Modulo2'
 import Modulo3 from './pages/Modulo3'
 import Modulo4 from './pages/Modulo4'
 import PasoAPaso from './pages/PasoAPaso'
+import Complejidad from './pages/Complejidad'
 import Placeholder from './pages/Placeholder'
 
 // HashRouter: compatible con hosting estático (GitHub Pages) sin config de servidor.
@@ -24,7 +25,7 @@ const router = createHashRouter([
       { path: 'modulo3', element: <Modulo3 /> },
       { path: 'modulo4', element: <Modulo4 /> },
       { path: 'pasoapaso', element: <PasoAPaso /> },
-      { path: 'complejidad', element: <Placeholder titulo="⏱️ Análisis de Complejidad" desc="Tiempo de ejecución empírico vs. tamaño del problema." /> },
+      { path: 'complejidad', element: <Complejidad /> },
       { path: 'asesor', element: <Placeholder titulo="🤖 Asesor IA" desc="Interpretación de resultados en lenguaje natural." /> },
       { path: 'historial', element: <Placeholder titulo="🗂️ Historial de corridas" desc="Corridas guardadas en la base de datos." /> },
     ],

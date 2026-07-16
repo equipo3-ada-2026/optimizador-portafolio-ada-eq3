@@ -3,6 +3,7 @@ import axios from 'axios'
 import type {
   AppConfig,
   CompareResponse,
+  ComplexityResponse,
   DataLoadResponse,
   DPResponse,
   MarkowitzResponse,
@@ -46,6 +47,11 @@ export async function optimizeDP(p: Partial<SidebarParams> & { guardar?: boolean
 
 export async function runComparison(p: Partial<SidebarParams> & { incluir_extra?: boolean }): Promise<CompareResponse> {
   const { data } = await http.post('/api/compare/run', p)
+  return data
+}
+
+export async function runComplexity(p: Partial<SidebarParams>): Promise<ComplexityResponse> {
+  const { data } = await http.post('/api/complexity/run', p)
   return data
 }
 
