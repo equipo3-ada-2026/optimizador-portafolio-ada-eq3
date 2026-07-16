@@ -1,0 +1,85 @@
+@startuml componentes
+' ═══════════════════════════════════════════════════════════════════════
+'  Ernesto Investing AI — Diagrama de Componentes (Protocolo BATD)
+'  Renderizar en https://www.plantuml.com/plantuml o extensión PlantUML.
+' ═══════════════════════════════════════════════════════════════════════
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam component {
+  BackgroundColor #F2F5FB
+  BorderColor #1F3864
+  FontColor #1a1f2b
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #C5961A
+  FontColor #800000
+}
+title Ernesto Investing AI — Diagrama de Componentes
+
+actor Usuario as user
+
+package "Frontend (React + Vite + TS)" as FE {
+  [Páginas\n(Módulos 1-4, PasoAPaso,\nComplejidad, Asesor, Reporte)] as pages
+  [Componentes UI\n(Sidebar, Plot, Cards)] as ui
+  [Cliente API\n(axios + EventSource)] as apiclient
+}
+
+package "Backend (FastAPI)" as BE {
+  [Routers\n(data, markowitz, nsga2, dp,\ncompare, complexity, advisor,\nreport, stream, runs)] as routers
+  [Engine\n(cache de datos)] as engine
+  [Schemas (Pydantic)] as schemas
+}
+
+package "portfolio_core (motor Python)" as CORE {
+  [data\n(yfinance + offline)] as c_data
+  [markowitz\n(SLSQP)] as c_mk
+  [nsga2\n(DEAP)] as c_ga
+  [dp\n(Bellman)] as c_dp
+  [extra\n(B&B, SA, RiskParity)] as c_ex
+  [metrics / backtest\n/ compare / complexity] as c_met
+  [tracing\n(paso a paso)] as c_tr
+  [advisor\n(Gemini)] as c_ad
+  [report (PDF)] as c_rep
+  [persistence] as c_per
+}
+
+cloud "Servicios externos" as EXT {
+  [Yahoo Finance] as yf
+  [MongoDB Atlas] as mongo
+  [Google Gemini API] as gemini
+}
+
+' ─── Relaciones ───
+user --> pages : usa (HTTPS)
+pages --> ui
+pages --> apiclient
+apiclient --> routers : REST / JSON
+apiclient ..> routers : SSE (text/event-stream)
+
+routers --> engine
+routers --> schemas
+engine --> c_data
+routers --> c_mk
+routers --> c_ga
+routers --> c_dp
+routers --> c_ex
+routers --> c_met
+routers --> c_tr
+routers --> c_ad
+routers --> c_rep
+routers --> c_per
+
+c_data --> yf : descarga precios
+c_per --> mongo : guarda corridas
+c_ad --> gemini : consulta IA
+
+note bottom of CORE
+  Fuente única de verdad de los algoritmos,
+  reutilizada por el backend y por los
+  notebooks de Google Colab.
+end note
+
+@enduml

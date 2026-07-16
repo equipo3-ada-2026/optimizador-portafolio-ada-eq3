@@ -75,9 +75,40 @@ Copiar `.env.example` a `.env`. Todo es opcional:
 
 ---
 
+## ☁️ Despliegue
+
+- **Backend (FastAPI):** Render — `render.yaml` / `Dockerfile` / `Procfile` incluidos. Start: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`.
+- **Frontend (React):** Vercel (`frontend/vercel.json`) o **GitHub Pages** (workflow `.github/workflows/deploy-pages.yml`). Definir la variable `VITE_API_URL` con la URL del backend.
+- **Base de datos:** MongoDB Atlas (o almacén JSON local si no se configura `MONGODB_URI`).
+- **CI:** `.github/workflows/ci.yml` corre `pytest` y el build del frontend.
+
+| Recurso | URL |
+|---------|-----|
+| Sistema web (frontend) | _[por completar]_ |
+| API (backend) | _[por completar]_ |
+| GitHub Pages | _[por completar]_ |
+| Video YouTube | _[por completar]_ |
+
 ## 👥 Equipo
 
-Curso: Análisis y Diseño de Algoritmos — FISI — UNMSM · Ciclo 2026-II
-Docente líder del proyecto: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA — The George Washington University.
+Curso: **Análisis y Diseño de Algoritmos** — FISI — UNMSM · Ciclo 2026-II
+Docente líder del proyecto: **Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA** — The George Washington University.
 
-_(Completar con los integrantes del equipo y las URLs del sistema desplegado.)_
+**Integrantes (UNMSM):**
+
+| Apellidos y Nombres | Código |
+|---------------------|--------|
+| Arboleda Sánchez, Ericka Sofía | 24200047 |
+| Bernilla Sánchez, Juan Diego | 24200049 |
+| Cerna Sifuentes, Augusto Nicolás | 24200053 |
+| López Padilla, Enzo Fabrizio | 24200165 |
+| Rodríguez Pérez, Santiago de Jesús | 24200064 |
+| Anselmo Albornoz, Félix Moroni | 24200183 |
+| Goitia Peves, Angelo Diego | 24200184 |
+| Grijalva De La Cruz, Rony Smith | 24200058 |
+| Huamanchahua Huayanay, Óscar | 24200161 |
+| Luera Collazos, Jeremy Alessandro | 24200185 |
+| Vargas Chota, Piero Carlinho | 24200085 |
+
+### Herramientas utilizadas
+[Python](https://www.python.org/) · [Google Colab](https://colab.research.google.com/) · [FastAPI](https://fastapi.tiangolo.com/) · [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) · [React](https://react.dev/) · [Vite](https://vitejs.dev/) · [yfinance](https://pypi.org/project/yfinance/) · [Plotly.js](https://plotly.com/javascript/) · [Chart.js](https://www.chartjs.org/) · [Google Gemini](https://ai.google.dev/) · [GitHub](https://github.com/) · [Render](https://render.com/) · [ngrok](https://ngrok.com/)
